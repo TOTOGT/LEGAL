@@ -4,9 +4,11 @@ Private repository. AI4 LEGAL: professional website and client-inquiry assistant
 - ai4-legal-web/: the application (static site, assistant, config editor, AI4 + ME workspace prototype with synthetic data, catalogues, reference-library registers, 22 checks). Start with its README.md.
 - ai4-immigration-prototype-v4/: the recovered AI for Immigration v4 prototype, preserved unmodified (41 tests). See its ORIGIN.md.
 
-Rules: fees and engagement terms belong only to the professional; no legal opinions, no automatic submissions; no real client data in Git (synthetic only); no public deployment, spending or external communication without the founder's written authorization. Status: private draft. Official-source retrieval, the DS-160 workflow and Brazil-inbound content are not done.
+Rules: fees and engagement terms belong only to the professional; no legal opinions, no automatic submissions; no real client data in Git (synthetic only); no public deployment, spending or external communication without the founder's written authorization. Status: the index page is a public synthetic demonstration of AI4 Immigration (rule-based); Fernanda's profile is a draft pending her approval. Official-source retrieval, the DS-160 workflow and Brazil-inbound content are not done.
 This export contains none of the founder's private ME registers; those live only in the private AI4-ME repository.
 
 ## Publishing (GitHub Pages)
-Set Pages to: branch main, folder /docs. docs/ holds ONLY index.html, ai4-core.js and config.json (copied from ai4-legal-web/ by make-docs.sh); the admin page, workspace prototype, prototype v4, catalogues and docs stay unpublished. Edit ai4-legal-web/ then run ./make-docs.sh; never edit docs/ by hand.
-The published page is a draft: it carries the RASCUNHO banner and noindex until Fernanda approves it. Putting the site on the public web is the founder's decision.
+The index page of the site is the AI4 Immigration synthetic demonstrator: index.html at the repository root, copied to docs/index.html by make-docs.sh. It is one self-contained file (no external scripts, no network calls, no stored data): rule-based Portuguese applicant assistant, English preparation worksheet, professional dashboard, partner page with white-label preview, and a draft profile for Fernanda with unapproved personal details withheld.
+Set Pages to: branch main, folder /docs (so that only docs/ is served). If Pages is set to the repository root instead, the same index.html is served from the root.
+Rule-based only: no generative AI is connected to this public page. All data are synthetic; do not enter real information. The page carries noindex until Fernanda approves her profile. A conversational AI version is developed privately and is not part of this site.
+Edit index.html, then run ./make-docs.sh. The draft professional website (ai4-legal-web/) is not published.
