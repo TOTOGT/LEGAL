@@ -6,3 +6,7 @@ Private repository. AI4 LEGAL: professional website and client-inquiry assistant
 
 Rules: fees and engagement terms belong only to the professional; no legal opinions, no automatic submissions; no real client data in Git (synthetic only); no public deployment, spending or external communication without the founder's written authorization. Status: private draft. Official-source retrieval, the DS-160 workflow and Brazil-inbound content are not done.
 This export contains none of the founder's private ME registers; those live only in the private AI4-ME repository.
+
+## Publishing (GitHub Pages)
+Set Pages to: branch main, folder /docs. docs/ holds ONLY index.html, ai4-core.js and config.json (copied from ai4-legal-web/ by make-docs.sh); the admin page, workspace prototype, prototype v4, catalogues and docs stay unpublished. Edit ai4-legal-web/ then run ./make-docs.sh; never edit docs/ by hand.
+The published page is a draft: it carries the RASCUNHO banner and noindex until Fernanda approves it. Putting the site on the public web is the founder's decision.
