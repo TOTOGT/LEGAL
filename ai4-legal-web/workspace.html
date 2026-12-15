@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>AI4 + ME · Ambiente profissional (protótipo)</title>
+<meta name="claude:search" content="Private professional workspace prototype for a lawyer: client inquiries, appointments, deadlines and notes. Synthetic data only, stored in the browser. Separate from any other AI4 + ME instance.">
+<style>
+:root{--ink:#14261f;--mut:#51615a;--bg:#f6f4ee;--card:#fff;--line:#e0dbcd;--g:#1f5b46;--warn:#fff3d6}
+@media(prefers-color-scheme:dark){:root{--ink:#f1efe8;--mut:#b6c0ba;--bg:#101a16;--card:#18251f;--line:#2b3b34;--g:#6fcfa5;--warn:#3a2f12}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}.w{max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:24px;margin:0}.m{color:var(--mut);font-size:14px}.ban{background:var(--warn);border:1px dashed #b9893a;border-radius:10px;padding:10px 14px;font-size:14px;margin:12px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tabs button{font:600 14px system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.row b{display:block}.row small{color:var(--mut);white-space:pre-wrap}.syn{font:600 11px system-ui;color:#7a4e00;background:var(--warn);padding:1px 7px;border-radius:99px;margin-left:6px}
+form{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:12px 0}form .full{grid-column:1/-1}
+input,textarea,select{font:15px system-ui;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+button.p{font:600 15px system-ui;background:var(--g);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+button.d{background:none;border:1px solid var(--line);border-radius:6px;color:var(--mut);cursor:pointer;padding:4px 9px}
+:focus-visible{outline:3px solid #b9893a;outline-offset:2px}@media(max-width:600px){form{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<h1>AI4 + ME · Ambiente profissional</h1><div class="m">Fernanda Nogueira Grossi Maia · protótipo</div>
+<div class="ban"><b>Dados sintéticos.</b> Este ambiente é separado da instância pessoal do titular do projeto: nenhum registro foi copiado e nada é sincronizado. Os dados ficam apenas neste navegador. Não insira dados reais de clientes antes de controles de confidencialidade (sigilo profissional, LGPD) e da aprovação da advogada. Todas as decisões profissionais são dela.</div>
+<div class="tabs" role="tablist" id="tabs"></div><div id="view"></div></div>
+<script>
+var KEY="ai4.me.fernanda.synthetic.v1",TABS=[["inq","Consultas"],["apt","Agendamentos"],["ddl","Prazos e obrigações"],["note","Conhecimento e notas"]],cur="inq";
+var SEED={inq:[{t:"Dúvida sobre pensão alimentícia (exemplo)",d:"Visitante fictício. Assunto provável: família.",s:"Nova"},{t:"Pergunta sobre condomínio (exemplo)",d:"Visitante fictício. Assunto provável: imobiliário.",s:"Nova"}],
+ apt:[{t:"Reunião inicial (exemplo)",d:"2027-01-12 10:00 · vídeo",s:""}],ddl:[{t:"Prazo processual de exemplo",d:"2027-01-20",s:"Aberto"},{t:"Anuidade da OAB (exemplo)",d:"2027-02-28",s:"Aberto"}],note:[{t:"Modelo de checklist de documentos (exemplo)",d:"Texto livre.",s:""}]};
+function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return JSON.parse(JSON.stringify(SEED))}
+var D=load();function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function draw(){
+ document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button role="tab" aria-selected="'+(t[0]===cur)+'" data-k="'+t[0]+'">'+t[1]+' ('+D[t[0]].length+')</button>'}).join("");
+ document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){cur=b.dataset.k;draw()}});
+ var L=D[cur];var lbl={inq:"Assunto da consulta",apt:"Compromisso",ddl:"Prazo ou obrigação",note:"Título da nota"}[cur];
+ var dl={inq:"Resumo (cole aqui o resumo do assistente)",apt:"Data, hora, formato",ddl:"Data (AAAA-MM-DD)",note:"Texto"}[cur];
+ document.getElementById("view").innerHTML=
+  '<form id="f"><input class="full" id="t" required placeholder="'+lbl+'" aria-label="'+lbl+'"><textarea class="full" id="d" rows="3" placeholder="'+dl+'" aria-label="'+dl+'"></textarea>'+
+  (cur==="inq"||cur==="ddl"?'<select id="s" aria-label="Status">'+(cur==="inq"?["Nova","Em análise","Respondida","Arquivada"]:["Aberto","Cumprido"]).map(function(x){return "<option>"+x+"</option>"}).join("")+'</select>':'<input type="hidden" id="s">')+
+  '<button class="p" type="submit">Adicionar</button></form>'+
+  (L.length?L.map(function(x,i){return '<div class="row"><div><b>'+esc(x.t)+(x.syn?'<span class="syn">exemplo</span>':'')+(x.s?' · '+esc(x.s):'')+'</b><small>'+esc(x.d)+'</small></div><button class="d" data-i="'+i+'" aria-label="Remover">Remover</button></div>'}).join(""):'<p class="m">Nada aqui ainda.</p>');
+ document.getElementById("f").onsubmit=function(e){e.preventDefault();D[cur].unshift({t:t.value.trim(),d:d.value.trim(),s:s.value});save();draw()};
+ document.querySelectorAll(".row .d").forEach(function(b){b.onclick=function(){D[cur].splice(+b.dataset.i,1);save();draw()}});
+}
+draw();
+</script></body></html>

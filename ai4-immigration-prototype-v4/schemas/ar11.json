@@ -1,0 +1,250 @@
+{
+  "form_id": "AR-11",
+  "title": "Alien's Change of Address Card (AR-11)",
+  "schema_status": "All printed, non-signature fields of the official AR-11 (edition 11/02/22) are mapped: name, A-Number, date of birth, and present, previous and mailing addresses including the apartment/suite/floor boxes and numbers. Field names and mandatory (*) markers were read from the official PDF the user downloaded on 2026-11-25. Signature and signature date are never filled. date_moved is NOT on the form; it is collected only to compute an informational notice period that counsel must verify.",
+  "edition": "11/02/22",
+  "official_pdf_fields": {
+    "family_name": "form1[0].#subform[0].S1_FamilyName[0]",
+    "given_name": "form1[0].#subform[0].S1_GivenName[0]",
+    "middle_name": "form1[0].#subform[0].S1_MiddleName[0]",
+    "a_number": "form1[0].#subform[0].AlienNumber[0]",
+    "dob": "form1[0].#subform[0].S1_DateOfBirth[0]",
+    "old_street": "form1[0].#subform[0].S2A_StreetNumberName[0]",
+    "old_city": "form1[0].#subform[0].S2A_CityOrTown[0]",
+    "old_state": "form1[0].#subform[0].S2A_State[0]",
+    "old_zip": "form1[0].#subform[0].S2A_ZipCode[0]",
+    "new_street": "form1[0].#subform[0].S2B_StreetNumberName[0]",
+    "new_city": "form1[0].#subform[0].S2B_CityOrTown[0]",
+    "new_state": "form1[0].#subform[0].S2B_State[0]",
+    "new_zip": "form1[0].#subform[0].S2B_ZipCode[0]",
+    "old_unit_number": "form1[0].#subform[0].S2A_AptSteFlrNumber[0]",
+    "new_unit_number": "form1[0].#subform[0].S2B_AptSteFlrNumber[0]",
+    "mail_unit_number": "form1[0].#subform[0].S2C_AptSteFlrNumber[0]",
+    "mail_street": "form1[0].#subform[0].S2C_StreetNumberName[0]",
+    "mail_city": "form1[0].#subform[0].S2C_CityOrTown[0]",
+    "mail_state": "form1[0].#subform[0].S2C_State[0]",
+    "mail_zip": "form1[0].#subform[0].S2C_ZipCode[0]"
+  },
+  "fields": [
+    {
+      "id": "family_name",
+      "label": "Family name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "given_name",
+      "label": "Given name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "middle_name",
+      "label": "Middle name (if applicable)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "a_number",
+      "label": "A-Number (if any)",
+      "type": "anumber",
+      "required": false
+    },
+    {
+      "id": "dob",
+      "label": "Date of birth",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "new_street",
+      "label": "New address: street",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "new_unit_type",
+      "label": "Present address: unit type (apartment, suite or floor), if any",
+      "type": "enum",
+      "required": false,
+      "options": [
+        "apt",
+        "ste",
+        "flr"
+      ]
+    },
+    {
+      "id": "new_unit_number",
+      "label": "Present address: apartment, suite or floor number",
+      "type": "text",
+      "required": false,
+      "required_if": {
+        "field": "new_unit_type",
+        "in": [
+          "apt",
+          "ste",
+          "flr"
+        ]
+      }
+    },
+    {
+      "id": "new_city",
+      "label": "New address: city",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "new_state",
+      "label": "New address: state",
+      "type": "state",
+      "required": true
+    },
+    {
+      "id": "new_zip",
+      "label": "New address: ZIP",
+      "type": "zip",
+      "required": true
+    },
+    {
+      "id": "old_street",
+      "label": "Previous address: street",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "old_unit_type",
+      "label": "Previous address: unit type (apartment, suite or floor), if any",
+      "type": "enum",
+      "required": false,
+      "options": [
+        "apt",
+        "ste",
+        "flr"
+      ]
+    },
+    {
+      "id": "old_unit_number",
+      "label": "Previous address: apartment, suite or floor number",
+      "type": "text",
+      "required": false,
+      "required_if": {
+        "field": "old_unit_type",
+        "in": [
+          "apt",
+          "ste",
+          "flr"
+        ]
+      }
+    },
+    {
+      "id": "old_city",
+      "label": "Previous address: city",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "old_state",
+      "label": "Previous address: state",
+      "type": "state",
+      "required": false
+    },
+    {
+      "id": "old_zip",
+      "label": "Previous address: ZIP",
+      "type": "zip",
+      "required": false
+    },
+    {
+      "id": "mail_street",
+      "label": "Mailing address (optional): street number and name",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "mail_unit_type",
+      "label": "Mailing address: unit type (apartment, suite or floor), if any",
+      "type": "enum",
+      "required": false,
+      "options": [
+        "apt",
+        "ste",
+        "flr"
+      ]
+    },
+    {
+      "id": "mail_unit_number",
+      "label": "Mailing address: apartment, suite or floor number",
+      "type": "text",
+      "required": false,
+      "required_if": {
+        "field": "mail_unit_type",
+        "in": [
+          "apt",
+          "ste",
+          "flr"
+        ]
+      }
+    },
+    {
+      "id": "mail_city",
+      "label": "Mailing address (optional): city or town",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "mail_state",
+      "label": "Mailing address (optional): state",
+      "type": "state",
+      "required": false
+    },
+    {
+      "id": "mail_zip",
+      "label": "Mailing address (optional): ZIP code",
+      "type": "zip",
+      "required": false
+    },
+    {
+      "id": "date_moved",
+      "label": "Date you moved (not on the form; used only for the notice-period calculation)",
+      "type": "date",
+      "required": false,
+      "no_pdf": true
+    }
+  ],
+  "date_rules": [
+    {
+      "id": "notify_window",
+      "kind": "days_after",
+      "from": "date_moved",
+      "days": 10,
+      "status": "UNVERIFIED: 10-day notice period to be confirmed against INA 265 / official instructions by counsel",
+      "informational": true
+    }
+  ],
+  "checklist": [],
+  "common_errors": [
+    "Using a ZIP code from the old address",
+    "Leaving the move date blank"
+  ],
+  "never_filled": [
+    "form1[0].#subform[0].S3_SignatureApplicant[0]",
+    "form1[0].#subform[0].S3_DateofSignature[0]"
+  ],
+  "official_pdf_checkboxes": {
+    "old_unit_type": {
+      "apt": "form1[0].#subform[0].S2A_Unit[0]",
+      "flr": "form1[0].#subform[0].S2A_Unit[1]",
+      "ste": "form1[0].#subform[0].S2A_Unit[2]"
+    },
+    "new_unit_type": {
+      "apt": "form1[0].#subform[0].S2B__Unit[0]",
+      "flr": "form1[0].#subform[0].S2B__Unit[1]",
+      "ste": "form1[0].#subform[0].S2B__Unit[2]"
+    },
+    "mail_unit_type": {
+      "apt": "form1[0].#subform[0].S2C_Unit[0]",
+      "flr": "form1[0].#subform[0].S2C_Unit[1]",
+      "ste": "form1[0].#subform[0].S2C_Unit[2]"
+    }
+  }
+}

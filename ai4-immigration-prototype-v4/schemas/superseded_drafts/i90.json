@@ -1,0 +1,31 @@
+{
+  "form_id": "I-90",
+  "title": "Application to Replace Permanent Resident Card (DRAFT SCHEMA, subset)",
+  "schema_status": "DRAFT subset - approximated from general knowledge; NOT verified against the current official USCIS edition or instructions.",
+  "edition": null,
+  "official_pdf_fields": null,
+  "fields": [
+    {"id": "family_name", "label": "Family name", "type": "text", "required": true},
+    {"id": "given_name", "label": "Given name", "type": "text", "required": true},
+    {"id": "a_number", "label": "A-Number", "type": "anumber", "required": true},
+    {"id": "dob", "label": "Date of birth", "type": "date", "required": true},
+    {"id": "country_of_birth", "label": "Country of birth", "type": "text", "required": true},
+    {"id": "reason", "label": "Reason for application", "type": "enum", "required": true,
+     "options": ["lost_stolen", "damaged", "expiring_or_expired", "name_change", "never_received"]},
+    {"id": "card_expiry", "label": "Card expiration date", "type": "date", "required": false,
+     "required_if": {"field": "reason", "equals": "expiring_or_expired"}},
+    {"id": "mailing_street", "label": "Mailing address: street", "type": "text", "required": true},
+    {"id": "mailing_city", "label": "Mailing address: city", "type": "text", "required": true},
+    {"id": "mailing_state", "label": "Mailing address: state", "type": "state", "required": true},
+    {"id": "mailing_zip", "label": "Mailing address: ZIP", "type": "zip", "required": true},
+    {"id": "physical_same", "label": "Is the physical address the same as the mailing address?", "type": "yesno", "required": true},
+    {"id": "physical_street", "label": "Physical address: street", "type": "text", "required": false,
+     "required_if": {"field": "physical_same", "equals": "no"}}
+  ],
+  "date_rules": [],
+  "checklist": [
+    {"item": "Copy of the card, if available", "when": {"field": "reason", "in": ["damaged", "expiring_or_expired", "name_change"]}, "status": "UNVERIFIED against official instructions"},
+    {"item": "Evidence of the legal name change", "when": {"field": "reason", "equals": "name_change"}, "status": "UNVERIFIED against official instructions"}
+  ],
+  "common_errors": ["Entering the visa number instead of the A-Number", "Choosing the wrong reason"]
+}

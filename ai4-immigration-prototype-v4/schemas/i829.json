@@ -1,0 +1,111 @@
+{
+  "form_id": "I-829",
+  "title": "Petition by Investor to Remove Conditions on Permanent Resident Status (Part 2 subset)",
+  "edition": "01/20/25",
+  "schema_status": "Subset: Part 2 identity and U.S. mailing address only. Field names and edition read from the official PDF the user downloaded on 2026-11-25; the filing-window rule is taken from the official instructions. 'Required' means required by this tool for a complete draft. Not covered: Part 1 basis, Parts 3 onward (family members, investment, employment), signature parts. The form involves business and investment facts that need attorney handling.",
+  "official_pdf_fields": {
+    "family_name": "form1[0].Page1[0].p2Line1afamilyName[0]",
+    "given_name": "form1[0].Page1[0].p2Line1bGivenName[0]",
+    "middle_name": "form1[0].Page1[0].p2Line1cMiddleName[0]",
+    "a_number": "form1[0].Page1[0].aNumber[0].p2Line2AlienNumber[0]",
+    "dob": "form1[0].Page1[0].p2Line5DateOfBirth[0]",
+    "country_of_birth": "form1[0].Page1[0].p2Line7CountryofBirth[0]",
+    "country_of_citizenship": "form1[0].Page1[0].p2Line8CountryCizNatl[0]",
+    "date_conditional_admission": "form1[0].Page1[0].p2Line9DateOfAdmission[0]",
+    "mail_street": "form1[0].Page2[0].col1[0].p2Line14USmailing[0].p2Line14StreetNumberName[0]",
+    "mail_city": "form1[0].Page2[0].col1[0].p2Line14USmailing[0].p2Line14CityOrTown[0]",
+    "mail_state": "form1[0].Page2[0].col1[0].p2Line14USmailing[0].p2Line14State[0]",
+    "mail_zip": "form1[0].Page2[0].col1[0].p2Line14USmailing[0].p2Line14ZipCode[0]"
+  },
+  "never_filled": [],
+  "fields": [
+    {
+      "id": "family_name",
+      "label": "Family name (last name)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "given_name",
+      "label": "Given name (first name)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "middle_name",
+      "label": "Middle name",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "a_number",
+      "label": "Alien Registration Number (A-Number)",
+      "type": "anumber",
+      "required": true
+    },
+    {
+      "id": "dob",
+      "label": "Date of birth",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "country_of_birth",
+      "label": "Country of birth",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "country_of_citizenship",
+      "label": "Country of citizenship or nationality",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date_conditional_admission",
+      "label": "Date of admission as a conditional permanent resident",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "mail_street",
+      "label": "U.S. mailing address: street number and name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "mail_city",
+      "label": "U.S. mailing address: city or town",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "mail_state",
+      "label": "U.S. mailing address: state",
+      "type": "state",
+      "required": true
+    },
+    {
+      "id": "mail_zip",
+      "label": "U.S. mailing address: ZIP code",
+      "type": "zip",
+      "required": true
+    }
+  ],
+  "date_rules": [
+    {
+      "id": "window_opens",
+      "kind": "anniversary_window",
+      "from": "date_conditional_admission",
+      "years": 2,
+      "days": 90,
+      "status": "Instructions: file within the 90-day period immediately preceding the second anniversary of obtaining conditional permanent resident status; late filing needs a written explanation. Counsel to confirm endpoint counting",
+      "informational": true
+    }
+  ],
+  "checklist": [],
+  "common_errors": [
+    "Using the date of the visa interview instead of the admission date",
+    "Entering an old address"
+  ]
+}

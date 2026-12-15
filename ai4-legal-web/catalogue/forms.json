@@ -1,0 +1,77 @@
+{
+ "_note": "Form catalogue. Descriptions are working summaries, unverified against current official instructions or editions (edition fields are null on purpose).",
+ "forms": [
+  {
+   "id": "DS-160",
+   "completed_by": "applicant",
+   "summary": "Online nonimmigrant visa application (CEAC)",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  },
+  {
+   "id": "DS-260",
+   "completed_by": "applicant",
+   "summary": "Online immigrant visa application (CEAC)",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  },
+  {
+   "id": "I-20",
+   "completed_by": "issued by school",
+   "summary": "Certificate of eligibility, F/M students",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  },
+  {
+   "id": "DS-2019",
+   "completed_by": "issued by sponsor",
+   "summary": "Certificate of eligibility, J exchange visitors",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  },
+  {
+   "id": "I-901",
+   "completed_by": "applicant",
+   "summary": "SEVIS fee payment",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  },
+  {
+   "id": "I-129F",
+   "completed_by": "third-party petition",
+   "summary": "Fiancé(e) petition filed by the U.S. citizen",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  },
+  {
+   "id": "I-130",
+   "completed_by": "third-party petition",
+   "summary": "Family petition filed by the sponsor",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  },
+  {
+   "id": "I-864",
+   "completed_by": "sponsor document",
+   "summary": "Affidavit of support",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  },
+  {
+   "id": "I-539",
+   "completed_by": "applicant",
+   "summary": "Extension/change of nonimmigrant status",
+   "edition": null,
+   "official_url": null,
+   "verified": false
+  }
+ ]
+}

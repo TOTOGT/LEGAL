@@ -1,0 +1,285 @@
+[
+  {
+    "form": "AR-11",
+    "lang": "en",
+    "conversation": [
+      [
+        "Please tell me: Family name",
+        "Rivera"
+      ],
+      [
+        "Please tell me: Given name",
+        "Dana"
+      ],
+      [
+        "Please tell me: Middle name (if applicable)",
+        "(skipped)"
+      ],
+      [
+        "Please tell me: A-Number (if any)",
+        "(skipped)"
+      ],
+      [
+        "Please tell me: Date of birth",
+        "1990-04-12"
+      ],
+      [
+        "Please tell me: New address: street",
+        "12 Elm Street"
+      ],
+      [
+        "Please tell me: Present address: unit type (apartment, suite or floor), if any [apt, ste, flr]",
+        "apartment"
+      ],
+      [
+        "Please tell me: Present address: apartment, suite or floor number",
+        "4B"
+      ],
+      [
+        "Please tell me: New address: city",
+        "Newark"
+      ],
+      [
+        "Please tell me: New address: state",
+        "NJ"
+      ],
+      [
+        "Please tell me: New address: ZIP",
+        "07102"
+      ],
+      [
+        "Please tell me: Previous address: street",
+        "98 Oak Avenue"
+      ],
+      [
+        "Please tell me: Previous address: unit type (apartment, suite or floor), if any [apt, ste, flr]",
+        "(skipped)"
+      ],
+      [
+        "Please tell me: Previous address: city",
+        "Trenton"
+      ],
+      [
+        "Please tell me: Previous address: state",
+        "NJ"
+      ],
+      [
+        "Please tell me: Previous address: ZIP",
+        "08608"
+      ],
+      [
+        "Please tell me: Mailing address (optional): street number and name",
+        "(skipped)"
+      ],
+      [
+        "Please tell me: Mailing address: unit type (apartment, suite or floor), if any [apt, ste, flr]",
+        "(skipped)"
+      ],
+      [
+        "Please tell me: Mailing address (optional): city or town",
+        "(skipped)"
+      ],
+      [
+        "Please tell me: Mailing address (optional): state",
+        "(skipped)"
+      ],
+      [
+        "Please tell me: Mailing address (optional): ZIP code",
+        "(skipped)"
+      ],
+      [
+        "Please tell me: Date you moved (not on the form; used only for the notice-period calculation)",
+        "November 10, 2026"
+      ]
+    ],
+    "findings": [
+      {
+        "severity": "info",
+        "code": "NOTIFY_WINDOW",
+        "field_id": "date_moved",
+        "message": "10 days after 2026-11-10 is 2026-11-20; -5 days from today (UNVERIFIED: 10-day notice period to be confirmed against INA 265 / official instructions by counsel)"
+      }
+    ],
+    "checklist": [],
+    "untraced_values": [],
+    "pdf_fields_written": {
+      "form1[0].#subform[0].S1_GivenName[0]": "Dana",
+      "form1[0].#subform[0].S1_FamilyName[0]": "Rivera",
+      "form1[0].#subform[0].S1_DateOfBirth[0]": "04/12/1990",
+      "form1[0].#subform[0].S2B_State[0]": "NJ",
+      "form1[0].#subform[0].S2B_ZipCode[0]": "07102",
+      "form1[0].#subform[0].S2B__Unit[0]": "/ APT ",
+      "form1[0].#subform[0].S2B_AptSteFlrNumber[0]": "4B",
+      "form1[0].#subform[0].S2B_StreetNumberName[0]": "12 Elm Street",
+      "form1[0].#subform[0].S2B_CityOrTown[0]": "Newark",
+      "form1[0].#subform[0].S2A_State[0]": "NJ",
+      "form1[0].#subform[0].S2A_ZipCode[0]": "08608",
+      "form1[0].#subform[0].S2A_StreetNumberName[0]": "98 Oak Avenue",
+      "form1[0].#subform[0].S2A_CityOrTown[0]": "Trenton"
+    }
+  },
+  {
+    "form": "I-751",
+    "lang": "es",
+    "conversation": [
+      [
+        "Por favor indique: apellido",
+        "Morales"
+      ],
+      [
+        "Por favor indique: nombre",
+        "Lucía"
+      ],
+      [
+        "Por favor indique: segundo nombre (si tiene)",
+        "(skipped)"
+      ],
+      [
+        "Por favor indique: número A (si tiene)",
+        "A123456789"
+      ],
+      [
+        "Por favor indique: fecha de nacimiento",
+        "3 de agosto de 1985"
+      ],
+      [
+        "Por favor indique: país de nacimiento",
+        "Colombia"
+      ],
+      [
+        "Por favor indique: país de ciudadanía o nacionalidad",
+        "Colombia"
+      ],
+      [
+        "Por favor indique: fecha del matrimonio",
+        "14 de junio de 2023"
+      ],
+      [
+        "Por favor indique: lugar del matrimonio",
+        "Bogotá"
+      ],
+      [
+        "Por favor indique: fecha en que vence su residencia condicional",
+        "2027-01-15"
+      ],
+      [
+        "Por favor indique: dirección física: calle y número",
+        "500 Calle Falsa"
+      ],
+      [
+        "Por favor indique: dirección física: ciudad",
+        "Paterson"
+      ],
+      [
+        "Por favor indique: dirección física: estado",
+        "NJ"
+      ],
+      [
+        "Por favor indique: dirección física: código postal",
+        "07501"
+      ]
+    ],
+    "findings": [
+      {
+        "severity": "info",
+        "code": "WINDOW_OPENS_JOINT",
+        "field_id": "cr_expires",
+        "message": "90 days before 2027-01-15 is 2026-10-17; -39 days from today (Instructions: a joint petition must be filed during the 90-day period immediately before conditional residence expires; other filing situations exist and are not decided here. Counsel to confirm endpoint counting)"
+      }
+    ],
+    "checklist": [],
+    "untraced_values": [],
+    "pdf_fields_written": {
+      "form1[0].#subform[0].Pt1Line1a_FamilyName[0]": "Morales",
+      "form1[0].#subform[0].Pt1Line1b_GivenName[0]": "Lucía",
+      "form1[0].#subform[0].P1_Line4_DateOfBirth[0]": "08/03/1985",
+      "form1[0].#subform[0].P1_Line11_DateOfMarriage[0]": "06/14/2023",
+      "form1[0].#subform[0].P1_Line12_PlaceOfMarriage[0]": "Bogotá",
+      "form1[0].#subform[0].P1_Line14_CRExpiresOn[0]": "01/15/2027",
+      "form1[0].#subform[0].P1_Line7_AlienNumber[0]": "123456789",
+      "form1[0].#subform[0].P1_Line6_CountryOfCitizenship[0]": "Colombia",
+      "form1[0].#subform[0].P1_Line5_CountryOfBirth[0]": "Colombia",
+      "form1[0].#subform[1].Pt1Line17_CityOrTown[0]": "Paterson",
+      "form1[0].#subform[1].Pt1Line17_StreetNumberName[0]": "500 Calle Falsa",
+      "form1[0].#subform[1].Pt1Line17_ZipCode[0]": "07501",
+      "form1[0].#subform[1].Pt1Line17_State[0]": "NJ"
+    }
+  },
+  {
+    "form": "I-829",
+    "lang": "pt",
+    "conversation": [
+      [
+        "Por favor informe: sobrenome",
+        "Souza"
+      ],
+      [
+        "Por favor informe: nome",
+        "Marcos"
+      ],
+      [
+        "Por favor informe: nome do meio (se tiver)",
+        "(skipped)"
+      ],
+      [
+        "Por favor informe: número A (se tiver)",
+        "A987654321"
+      ],
+      [
+        "Por favor informe: data de nascimento",
+        "12 de maio de 1992"
+      ],
+      [
+        "Por favor informe: país de nascimento",
+        "Brasil"
+      ],
+      [
+        "Por favor informe: país de cidadania ou nacionalidade",
+        "Brasil"
+      ],
+      [
+        "Por favor informe: data de admissão como residente permanente condicional",
+        "3 de março de 2025"
+      ],
+      [
+        "Por favor informe: endereço postal nos EUA: rua e número",
+        "77 Rua Sintética"
+      ],
+      [
+        "Por favor informe: endereço postal nos EUA: cidade",
+        "Newark"
+      ],
+      [
+        "Por favor informe: endereço postal nos EUA: estado",
+        "NJ"
+      ],
+      [
+        "Por favor informe: endereço postal nos EUA: CEP",
+        "07102"
+      ]
+    ],
+    "findings": [
+      {
+        "severity": "info",
+        "code": "WINDOW_OPENS",
+        "field_id": "date_conditional_admission",
+        "message": "anniversary 2027-03-03; 90-day period starts 2026-12-03; 8 days from today to the start, 98 to the anniversary (Instructions: file within the 90-day period immediately preceding the second anniversary of obtaining conditional permanent resident status; late filing needs a written explanation. Counsel to confirm endpoint counting)"
+      }
+    ],
+    "checklist": [],
+    "untraced_values": [],
+    "pdf_fields_written": {
+      "form1[0].Page1[0].p2Line1bGivenName[0]": "Marcos",
+      "form1[0].Page1[0].p2Line1afamilyName[0]": "Souza",
+      "form1[0].Page1[0].aNumber[0].p2Line2AlienNumber[0]": "987654321",
+      "form1[0].Page1[0].p2Line5DateOfBirth[0]": "05/12/1992",
+      "form1[0].Page1[0].p2Line7CountryofBirth[0]": "Brasil",
+      "form1[0].Page1[0].p2Line8CountryCizNatl[0]": "Brasil",
+      "form1[0].Page1[0].p2Line9DateOfAdmission[0]": "03/03/2025",
+      "form1[0].Page2[0].col1[0].p2Line14USmailing[0].p2Line14StreetNumberName[0]": "77 Rua Sintética",
+      "form1[0].Page2[0].col1[0].p2Line14USmailing[0].p2Line14CityOrTown[0]": "Newark",
+      "form1[0].Page2[0].col1[0].p2Line14USmailing[0].p2Line14ZipCode[0]": "07102",
+      "form1[0].Page2[0].col1[0].p2Line14USmailing[0].p2Line14State[0]": "NJ"
+    }
+  }
+]

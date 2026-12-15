@@ -1,0 +1,124 @@
+{
+  "form_id": "I-751",
+  "title": "Petition to Remove Conditions on Residence (Part 1 subset)",
+  "edition": "04/01/24",
+  "schema_status": "Subset: Part 1 identity, marriage date/place and physical address only. Field names and edition read from the official PDF the user downloaded on 2026-11-25; the filing-window rule is taken from the official instructions. 'Required' means required by this tool for a complete draft; the form carries no mandatory-field markers. Not covered: marital-status choice, mailing address, SSN (deliberately not collected), Parts 2-11. Whether joint filing or a waiver applies is a legal choice this tool does not make.",
+  "official_pdf_fields": {
+    "family_name": "form1[0].#subform[0].Pt1Line1a_FamilyName[0]",
+    "given_name": "form1[0].#subform[0].Pt1Line1b_GivenName[0]",
+    "middle_name": "form1[0].#subform[0].Pt1Line1c_MiddleName[0]",
+    "a_number": "form1[0].#subform[0].P1_Line7_AlienNumber[0]",
+    "dob": "form1[0].#subform[0].P1_Line4_DateOfBirth[0]",
+    "country_of_birth": "form1[0].#subform[0].P1_Line5_CountryOfBirth[0]",
+    "country_of_citizenship": "form1[0].#subform[0].P1_Line6_CountryOfCitizenship[0]",
+    "date_of_marriage": "form1[0].#subform[0].P1_Line11_DateOfMarriage[0]",
+    "place_of_marriage": "form1[0].#subform[0].P1_Line12_PlaceOfMarriage[0]",
+    "cr_expires": "form1[0].#subform[0].P1_Line14_CRExpiresOn[0]",
+    "phys_street": "form1[0].#subform[1].Pt1Line17_StreetNumberName[0]",
+    "phys_city": "form1[0].#subform[1].Pt1Line17_CityOrTown[0]",
+    "phys_state": "form1[0].#subform[1].Pt1Line17_State[0]",
+    "phys_zip": "form1[0].#subform[1].Pt1Line17_ZipCode[0]"
+  },
+  "never_filled": [],
+  "fields": [
+    {
+      "id": "family_name",
+      "label": "Family name (last name)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "given_name",
+      "label": "Given name (first name)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "middle_name",
+      "label": "Middle name",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "a_number",
+      "label": "Alien Registration Number (A-Number)",
+      "type": "anumber",
+      "required": true
+    },
+    {
+      "id": "dob",
+      "label": "Date of birth",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "country_of_birth",
+      "label": "Country of birth",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "country_of_citizenship",
+      "label": "Country of citizenship or nationality",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "date_of_marriage",
+      "label": "Date of marriage",
+      "type": "date",
+      "required": false
+    },
+    {
+      "id": "place_of_marriage",
+      "label": "Place of marriage",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "cr_expires",
+      "label": "Date your conditional residence expires",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "phys_street",
+      "label": "Physical address: street number and name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "phys_city",
+      "label": "Physical address: city or town",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "phys_state",
+      "label": "Physical address: state",
+      "type": "state",
+      "required": true
+    },
+    {
+      "id": "phys_zip",
+      "label": "Physical address: ZIP code",
+      "type": "zip",
+      "required": true
+    }
+  ],
+  "date_rules": [
+    {
+      "id": "window_opens_joint",
+      "kind": "days_before",
+      "from": "cr_expires",
+      "days": 90,
+      "status": "Instructions: a joint petition must be filed during the 90-day period immediately before conditional residence expires; other filing situations exist and are not decided here. Counsel to confirm endpoint counting",
+      "informational": true
+    }
+  ],
+  "checklist": [],
+  "common_errors": [
+    "Entering the date the card was issued instead of the expiration date",
+    "Using a mailing address in the physical address field"
+  ]
+}

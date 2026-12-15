@@ -1,0 +1,27 @@
+{
+  "form_id": "I-765",
+  "title": "Application for Employment Authorization (DRAFT SCHEMA, subset)",
+  "schema_status": "DRAFT subset - approximated from general knowledge; NOT verified against the current official USCIS edition. The eligibility category code is supplied by the user from the official instructions table; this system does not choose it.",
+  "edition": null,
+  "official_pdf_fields": null,
+  "fields": [
+    {"id": "family_name", "label": "Family name", "type": "text", "required": true},
+    {"id": "given_name", "label": "Given name", "type": "text", "required": true},
+    {"id": "a_number", "label": "A-Number (if any)", "type": "anumber", "required": false},
+    {"id": "dob", "label": "Date of birth", "type": "date", "required": true},
+    {"id": "country_of_birth", "label": "Country of birth", "type": "text", "required": true},
+    {"id": "category_code", "label": "Eligibility category code (from the instructions)", "type": "text", "required": true},
+    {"id": "previous_ead", "label": "Have you ever been issued an employment authorization document?", "type": "yesno", "required": true},
+    {"id": "previous_ead_expiry", "label": "Expiration date of the most recent EAD", "type": "date", "required": false,
+     "required_if": {"field": "previous_ead", "equals": "yes"}},
+    {"id": "i94_number", "label": "I-94 number", "type": "text", "required": false},
+    {"id": "last_entry_date", "label": "Date of last arrival", "type": "date", "required": true}
+  ],
+  "date_rules": [
+    {"id": "renewal_window", "kind": "days_before", "from": "previous_ead_expiry", "days": 180, "status": "UNVERIFIED: filing window to be confirmed against the official instructions by counsel", "informational": true}
+  ],
+  "checklist": [
+    {"item": "Copy of the previous EAD (front and back)", "when": {"field": "previous_ead", "equals": "yes"}, "status": "UNVERIFIED against official instructions"}
+  ],
+  "common_errors": ["Entering a category code that does not match the instructions table", "Using a date of arrival from a prior trip"]
+}

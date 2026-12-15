@@ -1,0 +1,138 @@
+{
+ "_note": "Initial workflow categories from founder GPT notes. NOT complete filing instructions. Every row is UNVERIFIED against official sources; requirements and form editions must be checked before use.",
+ "status": "unverified",
+ "services": [
+  {
+   "service_pt": "Turismo",
+   "category": "B-2",
+   "forms_text": "DS-160",
+   "forms": [
+    "DS-160"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Viagem de negócios",
+   "category": "B-1",
+   "forms_text": "DS-160",
+   "forms": [
+    "DS-160"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Estudar inglês",
+   "category": "F-1 (where applicable)",
+   "forms_text": "DS-160, I-20, I-901",
+   "forms": [
+    "DS-160",
+    "I-20",
+    "I-901"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Faculdade e universidade",
+   "category": "F-1",
+   "forms_text": "DS-160, I-20, I-901",
+   "forms": [
+    "DS-160",
+    "I-20",
+    "I-901"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Cursos profissionalizantes",
+   "category": "M-1",
+   "forms_text": "DS-160, I-20, I-901",
+   "forms": [
+    "DS-160",
+    "I-20",
+    "I-901"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Intercâmbio",
+   "category": "J-1",
+   "forms_text": "DS-160, DS-2019, I-901 where applicable",
+   "forms": [
+    "DS-160",
+    "DS-2019",
+    "I-901"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Au pair",
+   "category": "J-1",
+   "forms_text": "DS-160, DS-2019",
+   "forms": [
+    "DS-160",
+    "DS-2019"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Trabalho temporário",
+   "category": "various H, L, O",
+   "forms_text": "DS-160, employer petition where required",
+   "forms": [
+    "DS-160"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Noivado",
+   "category": "K-1",
+   "forms_text": "I-129F, DS-160",
+   "forms": [
+    "I-129F",
+    "DS-160"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Imigração familiar",
+   "category": "family-sponsored",
+   "forms_text": "I-130, DS-260, I-864 where applicable",
+   "forms": [
+    "I-130",
+    "DS-260",
+    "I-864"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Renovação de visto",
+   "category": "category-dependent",
+   "forms_text": "generally DS-160 for nonimmigrant visas",
+   "forms": [
+    "DS-160"
+   ],
+   "verified": false
+  },
+  {
+   "service_pt": "Extensão ou mudança de status nos EUA",
+   "category": "category-dependent",
+   "forms_text": "I-539 where applicable",
+   "forms": [
+    "I-539"
+   ],
+   "verified": false
+  }
+ ],
+ "brazil_inbound": {
+  "_note": "Channel: immigration INTO Brazil (Brazilian law). Category names only; requirements NOT catalogued or verified. Whether Fernanda takes these cases is her decision, not AI4's.",
+  "categories": [
+   "Visto de visita",
+   "Visto temporário",
+   "Autorização de residência",
+   "Reunião familiar",
+   "Naturalização",
+   "Refúgio e acolhida humanitária"
+  ],
+  "verified": false
+ }
+}

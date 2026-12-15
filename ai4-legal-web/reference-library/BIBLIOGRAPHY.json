@@ -1,0 +1,61 @@
+{
+ "_note": "Bibliography only. None of these has been obtained, inspected or ingested. Titles/editions come from GPT notes and are unverified. Do not copy copyrighted books into Git; investigate library access before any purchase (needs founder authorization).",
+ "books": [
+  {
+   "title": "The Consular Practice Handbook",
+   "author": "AILA",
+   "edition": "2026",
+   "use": "consular processing; highest priority",
+   "access": "not obtained",
+   "in_git": false
+  },
+  {
+   "title": "The Academic Immigration Handbook",
+   "author": "AILA",
+   "edition": "2026",
+   "use": "students, researchers",
+   "access": "not obtained",
+   "in_git": false
+  },
+  {
+   "title": "Kurzban's Immigration Law Sourcebook",
+   "author": "Kurzban",
+   "edition": "20th ed., 2026",
+   "use": "comprehensive",
+   "access": "not obtained",
+   "in_git": false
+  },
+  {
+   "title": "Immigration Procedures Handbook",
+   "author": "Fragomen, Shannon, Montalvo",
+   "edition": "edition unverified",
+   "use": "applications and petitions",
+   "access": "not obtained",
+   "in_git": false
+  },
+  {
+   "title": "AILA's Immigration Law Practice and Procedure Manual",
+   "author": "AILA",
+   "edition": "4th ed.",
+   "use": "procedures and documentation",
+   "access": "not obtained",
+   "in_git": false
+  },
+  {
+   "title": "Immigration Law and the Family",
+   "author": "AILA",
+   "edition": "edition unverified",
+   "use": "family immigration",
+   "access": "not obtained",
+   "in_git": false
+  },
+  {
+   "title": "Essentials of Immigration Law",
+   "author": "Richard A. Boswell",
+   "edition": "edition unverified",
+   "use": "foundational",
+   "access": "not obtained",
+   "in_git": false
+  }
+ ]
+}
