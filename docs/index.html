@@ -1,510 +1,57 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>LEGAL · Estude comigo, sem custo</title>
-<style>
-:root{--brand:#0f4c81;--brand-ink:#fff;--ink:#14212e;--mut:#5a6b7b;--line:#dbe3ea;--bg:#f4f7fa;--card:#fff;--ok:#1b7f4b;--okbg:#e6f5ec;--warn:#9a6700;--warnbg:#fff4d6;--err:#b42318;--errbg:#fdeceb;--info:#175cd3;--infobg:#e8f0fe;--r:14px}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--brand)}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
-.banner{background:#14212e;color:#e9eef3;font-size:13px;padding:8px 16px;text-align:center}
-.banner b{color:#ffd479}
-header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--brand);text-decoration:none;letter-spacing:-.3px}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:inline-block;position:relative}
-.logo i:after{content:"";position:absolute;left:8px;top:8px;width:14px;height:14px;border:3px solid #fff;border-radius:50%;border-right-color:transparent}
-nav.main{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0}
-nav.main a{white-space:nowrap;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
-nav.main a[aria-current=page]{background:var(--brand);color:var(--brand-ink)}
-main{max-width:1100px;margin:0 auto;padding:24px 16px 56px}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:0 0 12px;letter-spacing:-.8px}
-h2{font-size:24px;margin:32px 0 12px;letter-spacing:-.3px}
-h3{font-size:18px;margin:0 0 6px}
-p{margin:0 0 12px}
-.lead{font-size:19px;color:var(--mut);max-width:680px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.hero{background:linear-gradient(135deg,var(--brand),#0a2f52);color:#fff;border-radius:22px;padding:36px 28px;margin-bottom:22px}
-.hero .chip{margin-bottom:12px}.hero p{color:#dbe8f5}.hero .lead{color:#dbe8f5}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:700;text-decoration:none;background:var(--brand);color:var(--brand-ink)}
-.btn.big{font-size:19px;padding:16px 26px;background:#ffb703;color:#111}
-.btn.sec{background:#fff;color:var(--brand);border:2px solid var(--brand)}
-.hero .btn.sec{background:transparent;color:#fff;border-color:#9fc0e0}
-.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--infobg);color:var(--info)}
-.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.err{background:var(--errbg);color:var(--err)}.chip.gray{background:#eceff3;color:#44525f}
-.prog{height:10px;background:#e3e9ef;border-radius:99px;overflow:hidden}
-.prog>div{height:100%;background:var(--brand);border-radius:99px;transition:width .25s}
-.q{max-width:720px;margin:0 auto}
-.q .qtext{font-size:24px;line-height:1.3;font-weight:700;margin:10px 0}
-.en{background:#f1f5f9;border-left:4px solid var(--brand);padding:8px 12px;border-radius:6px;font-size:14px;color:#33475b;margin:10px 0}
-input[type=text],select{width:100%;font:inherit;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff}
-input[type=text]:focus{border-color:var(--brand);outline:none}
-.opts{display:flex;gap:10px;flex-wrap:wrap}
-.opt{flex:1 1 140px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px;font-weight:700;text-align:center;color:var(--ink)}
-.opt:hover,.opt[aria-pressed=true]{border-color:var(--brand);background:#eef5fc}
-.err-msg{color:var(--err);font-weight:600;margin-top:8px;min-height:24px}
-details.gl{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
-details.gl summary{cursor:pointer;font-weight:600;color:var(--brand)}
-.note{font-size:13px;color:var(--mut)}
-.find{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
-.find.error{background:var(--errbg)}.find.warning{background:var(--warnbg)}.find.info{background:var(--infobg)}
-.find .t{flex:1}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
-tbody tr.click{cursor:pointer}tbody tr.click:hover{background:#f0f6fc}
-.tw{overflow-x:auto}
-.stat{font-size:34px;font-weight:800;letter-spacing:-1px}
-pre.sheet{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px dashed #8aa0b4;border-radius:10px;padding:16px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
-.stamp{border:3px double var(--err);color:var(--err);font-weight:800;text-align:center;padding:6px;border-radius:8px;letter-spacing:1px;margin-bottom:10px}
-.brandbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
-.brandbox .bh{padding:14px 18px;color:#fff;font-weight:800;font-size:18px}
-.brandbox .bb{padding:18px}
-.brandbox .bf{padding:8px 18px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
-label.f{display:block;font-weight:600;margin:10px 0 4px}
-footer{max-width:1100px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.sp{flex:1}
-.pill-h{display:flex;gap:6px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14212e;color:#fff;padding:12px 18px;border-radius:12px;max-width:92vw;z-index:20;box-shadow:0 6px 24px #0004}
-@media (max-width:640px){nav.main{flex-basis:100%;order:3}.top-in{gap:6px}.hero{padding:26px 18px}.q .qtext{font-size:21px}#app table.cases th:nth-child(2),#app table.cases td:nth-child(2),#app table.cases th:nth-child(4),#app table.cases td:nth-child(4){display:none}.wl-hide{display:none}}
-.print-only{display:none}
-@media print{
-  body.printing *{visibility:hidden}
-  body.printing .print-target,body.printing .print-target *{visibility:visible}
-  body.printing .print-target{position:absolute;left:0;top:0;width:100%}
-  body.printing .noprint{display:none}
-  .print-only{display:block}
-}
-</style>
-</head>
-<body>
-<div class="banner" id="banner"><b>DEMONSTRAÇÃO</b> · dados 100% sintéticos · regras determinísticas, sem IA generativa conectada · não é o DS-160 nem um pedido oficial</div>
-<header class="top"><div class="top-in">
-  <a class="logo" href="#/" id="logo"><i></i><span id="brandName">AI4 Immigration</span></a>
-  <nav class="main" id="nav" aria-label="Principal"></nav>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>LEGAL · Quer estudar nos Estados Unidos?</title>
+<link rel="stylesheet" href="assets/legal.css"></head><body>
+<header class="top"><div class="wrap">
+  <a class="logo" href=""><i></i>LEGAL</a>
+  <nav aria-label="LEGAL"><a href="" aria-current="page" data-i="nav_home"></a><a href="ai4/" data-i="nav_ai4"></a><a href="estudar/" data-i="nav_study"></a><a href="fernanda/" data-i="nav_fern"></a></nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button></div>
 </div></header>
-<main id="app" tabindex="-1"></main>
-<footer id="foot"></footer>
+<main>
+<div class="wrap hero">
+  <h1 data-i="h"></h1>
+  <p class="sub" data-i="sub"></p>
+  <p class="small" data-i="small"></p>
+  <div class="btns"><a class="btn" href="ai4/" data-i="cta1"></a><a class="btn alt" href="estudar/" data-i="cta2"></a></div>
+  <p class="visa" data-h="visa"></p>
+</div>
+<div class="wrap"><div class="path">
+  <a href="#ai4"><b data-i="p1"></b><span data-i="p1t"></span></a>
+  <a href="#ai4"><b data-i="p2"></b><span data-i="p2t"></span></a>
+  <a href="#estudar"><b data-i="p3"></b><span data-i="p3t"></span></a>
+  <a href="#fernanda"><b data-i="p4"></b><span data-i="p4t"></span></a>
+</div></div>
+<section class="blk" id="ai4"><div class="wrap">
+  <div class="kick" data-i="k_ai4"></div><h2 data-i="h_ai4"></h2>
+  <p data-i="t_ai4"></p>
+  <div class="free" data-i="free_ai4"></div>
+  <p class="note" data-i="fees"></p>
+  <div class="btns"><a class="btn" href="ai4/" data-i="open_ai4"></a></div>
+</div></section>
+<section class="blk" id="estudar"><div class="wrap">
+  <div class="kick" data-i="k_study"></div><h2 data-i="h_study"></h2>
+  <p data-i="t_study"></p>
+  <div class="free" data-i="free_study"></div>
+  <p class="note" data-i="prof"></p>
+  <div class="btns"><a class="btn alt" href="estudar/" data-i="more"></a></div>
+</div></section>
+<section class="blk" id="fernanda"><div class="wrap">
+  <div class="kick" data-i="k_fern"></div>
+  <div class="fern">
+    <div class="avatar" id="av" aria-hidden="true">F</div>
+    <div><h3 data-i="h_fern"></h3><div class="role" data-i="role"></div>
+      <p data-i="t_fern"></p>
+      <div class="btns" style="margin-top:12px"><a class="btn alt" href="fernanda/" data-i="profile"></a></div>
+      <div class="sep" data-i="sep"></div></div>
+  </div>
+</div></section>
 <script>
-/* GENERATED by build_data.py from forms/ds160.json and sources/SOURCES.json. Do not edit. */
-window.AI4DATA = {"schema": {"form": "DS-160 (PREPARATION WORKSHEET SCHEMA, NOT THE FORM)", "schema_version": "0.1", "warning": "This schema does NOT reproduce the DS-160. Official question wording and field list are SOURCE_PENDING (DS160-FORM). requirement_status OFFICIAL_REQUIREMENT_CONFIRMED means the cited official page says this information must be prepared; it does not confirm the exact question or field.", "categories": ["B1", "B2", "F1", "M1", "J1"], "fields": [{"id": "surname", "module": "1_identificacao", "question_pt": "Qual é o seu sobrenome, exatamente como aparece no passaporte?", "explain_pt": "Copie do passaporte, usando apenas caracteres do alfabeto inglês.", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "Surnames (as in passport)", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "given_name", "module": "1_identificacao", "question_pt": "Qual é o seu nome, exatamente como aparece no passaporte? Se o passaporte não tiver nome próprio, responda FNU.", "explain_pt": "A regra de 'FNU' vem das instruções oficiais para passaportes sem nome próprio.", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "Given names (as in passport)", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "full_name_native", "module": "1_identificacao", "question_pt": "Quer informar seu nome completo no alfabeto nativo? (opcional)", "explain_pt": "As instruções oficiais permitem o nome completo no alfabeto nativo; todo o resto deve ficar em caracteres ingleses.", "type": "text", "required": false, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "Full name in native alphabet (optional)", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": false}, {"id": "sex_at_birth", "module": "1_identificacao", "question_pt": "Qual é o seu sexo ao nascer?", "explain_pt": "As instruções oficiais pedem o sexo ao nascer (masculino ou feminino), mesmo que o passaporte indique outra coisa.", "type": "enum", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "Sex (at birth)", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true, "enum": ["MALE", "FEMALE"]}, {"id": "date_of_birth", "module": "1_identificacao", "question_pt": "Qual é a sua data de nascimento? (dd/mm/aaaa)", "explain_pt": "", "type": "date", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "date of birth", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "country_of_birth", "module": "1_identificacao", "question_pt": "Em que país você nasceu?", "explain_pt": "Use o nome do país em inglês.", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "country of birth", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "nationality", "module": "1_identificacao", "question_pt": "Qual é a sua nacionalidade?", "explain_pt": "Use o nome em inglês.", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "nationality", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "passport_number", "module": "2_passaporte", "question_pt": "Qual é o número do seu passaporte?", "explain_pt": "As instruções oficiais pedem que você tenha o passaporte em mãos.", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "Passport number", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "passport_issue_date", "module": "2_passaporte", "question_pt": "Qual é a data de emissão do passaporte? (dd/mm/aaaa)", "explain_pt": "", "type": "date", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "passport issue date", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "passport_expiry_date", "module": "2_passaporte", "question_pt": "Qual é a data de validade do passaporte? (dd/mm/aaaa)", "explain_pt": "Para visitantes (B), a página oficial indica validade de pelo menos seis meses além do período de estadia, salvo isenções por acordos entre países. Confirme na fonte oficial.", "type": "date", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "passport expiry date", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "TS-VISITOR", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "visa_category", "module": "3_viagem", "question_pt": "Qual é o objetivo da viagem? (B1 negócios, B2 turismo, F1 estudos acadêmicos, M1 curso técnico, J1 intercâmbio)", "explain_pt": "Escolher a categoria correta pode exigir um profissional habilitado nos EUA. Aqui você apenas informa o que pretende.", "type": "enum", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "visa category", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true, "enum": ["B1", "B2", "F1", "M1", "J1"]}, {"id": "intended_arrival_date", "module": "3_viagem", "question_pt": "Qual é a data prevista de chegada aos EUA? (dd/mm/aaaa)", "explain_pt": "Use o itinerário que você tiver. As instruções oficiais pedem que você tenha o itinerário disponível.", "type": "date", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "intended arrival date", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "length_of_stay_days", "module": "3_viagem", "question_pt": "Quantos dias pretende ficar?", "explain_pt": "", "type": "int", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "length of stay days", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "us_stay_address", "module": "3_viagem", "question_pt": "Onde ficará hospedado nos EUA? (endereço)", "explain_pt": "Hotel, casa de parentes ou endereço da escola/programa.", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "us stay address", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "previous_us_visits", "module": "4_viagens_anteriores", "question_pt": "Quais foram as datas das suas últimas viagens aos EUA (até 5)? Separe por vírgula, dd/mm/aaaa. Se nunca viajou, responda 'Não se aplica'.", "explain_pt": "As instruções oficiais pedem as datas das últimas cinco viagens aos EUA, e possivelmente viagens internacionais dos últimos cinco anos.", "type": "date_list", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "previous us visits", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "current_occupation", "module": "5_emprego_estudo", "question_pt": "Qual é a sua ocupação atual?", "explain_pt": "As instruções oficiais pedem informações de emprego e estudo; tenha seu currículo em mãos.", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "current occupation", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "employer_or_school", "module": "5_emprego_estudo", "question_pt": "Qual é o nome do empregador ou da instituição de ensino atual?", "explain_pt": "", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "employer or school", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "employer_or_school_address", "module": "5_emprego_estudo", "question_pt": "Qual é o endereço dele(a)?", "explain_pt": "", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "employer or school address", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "education_history", "module": "5_emprego_estudo", "question_pt": "Resuma sua escolaridade (instituições e anos).", "explain_pt": "Use o currículo. Responda em inglês.", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "education history", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "marital_status", "module": "6_familia", "question_pt": "Qual é o seu estado civil?", "explain_pt": "", "type": "enum", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "marital status", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true, "enum": ["SINGLE", "MARRIED", "DIVORCED", "WIDOWED", "OTHER"]}, {"id": "spouse_full_name", "module": "6_familia", "question_pt": "Qual é o nome completo do cônjuge?", "explain_pt": "", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "spouse full name", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true, "show_if": {"field": "marital_status", "equals": "MARRIED"}}, {"id": "who_pays", "module": "7_financiamento", "question_pt": "Quem pagará pela viagem?", "explain_pt": "", "type": "enum", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "who pays", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true, "enum": ["SELF", "OTHER"]}, {"id": "payer_name_relationship", "module": "7_financiamento", "question_pt": "Qual é o nome do pagador e qual é a relação com você?", "explain_pt": "", "type": "text", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "payer name relationship", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true, "show_if": {"field": "who_pays", "equals": "OTHER"}}, {"id": "us_contact_name", "module": "8_contatos_eua", "question_pt": "Quem é o seu contato nos EUA (pessoa, hotel ou organização)?", "explain_pt": "", "type": "text", "required": true, "applies_to": ["B1", "B2"], "english_label": "us contact name", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "us_contact_phone", "module": "8_contatos_eua", "question_pt": "Qual é o telefone desse contato?", "explain_pt": "", "type": "text", "required": false, "applies_to": ["B1", "B2"], "english_label": "us contact phone", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "sevis_id", "module": "8_contatos_eua", "question_pt": "Qual é o número SEVIS que consta no seu I-20 ou DS-2019?", "explain_pt": "As instruções oficiais pedem o SEVIS ID e o endereço da escola, vindos do I-20 ou DS-2019.", "type": "text", "required": true, "applies_to": ["F1", "M1", "J1"], "english_label": "sevis id", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "school_name_address", "module": "8_contatos_eua", "question_pt": "Qual é o nome e o endereço da escola ou do programa, conforme o I-20 ou DS-2019?", "explain_pt": "", "type": "text", "required": true, "applies_to": ["F1", "M1", "J1"], "english_label": "school name address", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": true}, {"id": "official_only_questions", "module": "9_perguntas_adicionais", "question_pt": "As perguntas de segurança e antecedentes do formulário oficial não são reproduzidas aqui. Você as responderá diretamente no site oficial, com suas próprias respostas. Entendido?", "explain_pt": "Esta ferramenta não sabe as perguntas atuais (fonte SOURCE_PENDING) e não orienta respostas a elas.", "type": "bool", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "official only questions", "requirement_status": "PROPOSED_PREPARATION_CATEGORY", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FORM", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": false}, {"id": "third_party_help", "module": "10_revisao", "question_pt": "Alguém precisará preencher ou clicar 'Sign Application' por você porque você não consegue preencher sozinho(a)? (sim/não)", "explain_pt": "Pelas instruções oficiais, um terceiro só ajuda quando o solicitante não consegue preencher, e deve ser informado na página 'Sign and Submit'. Em regra, você mesmo(a) assina e certifica.", "type": "bool", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "third party help", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": false}, {"id": "applicant_confirms", "module": "10_revisao", "question_pt": "Você revisou todas as respostas e confirma que são verdadeiras e suas?", "explain_pt": "Assinar o DS-160 certifica que as respostas são verdadeiras. Declarações falsas podem levar à recusa permanente do visto.", "type": "bool", "required": true, "applies_to": ["B1", "B2", "F1", "M1", "J1"], "english_label": "applicant confirms", "requirement_status": "OFFICIAL_REQUIREMENT_CONFIRMED", "wording_status": "NOT_VERIFIED (official question text not inspected)", "source": "DS160-FAQ", "review_status": "NOT_REVIEWED", "version": "0.1", "dependencies": [], "english_only": false}]}, "sources": {"_note": "Source register for the DS-160 preparation engine. Statuses: FETCHED_SUMMARY = page text was read by Claude through a fetch tool that returns a summary, not raw bytes; SNIPPET_ONLY = only a search-result excerpt was read; SOURCE_PENDING = not accessed, so no guidance may be derived from it. content_hash is null everywhere because no raw bytes were obtained; hashes are never fabricated.", "sources": [{"id": "DS160-FAQ", "title": "DS-160: Frequently Asked Questions", "authority": "U.S. Department of State, Bureau of Consular Affairs", "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/forms/ds-160-online-nonimmigrant-visa-application/ds-160-faqs.html", "retrieval_date": "2026-12-15", "method": "WebFetch summary (Claude session); also confirmed independently by GPT per founder", "revision_date": "NOT STATED on page", "age_hint": "search metadata 'page age 1348 days' on 2026-12-15: possibly outdated; some content (browser list) is clearly old", "content_hash": null, "status": "FETCHED_SUMMARY", "categories": ["ALL nonimmigrant"]}, {"id": "DS160-PAGE", "title": "DS-160: Online Nonimmigrant Visa Application", "authority": "U.S. Department of State", "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/forms/ds-160-online-nonimmigrant-visa-application.html", "retrieval_date": "2026-12-15", "method": "search-result excerpt", "content_hash": null, "status": "SNIPPET_ONLY", "categories": ["ALL nonimmigrant"], "supports": "DS-160 required for all nonimmigrant categories; print/keep barcode (confirmation) page"}, {"id": "TS-VISITOR", "title": "Visitor Visa", "authority": "U.S. Department of State", "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html/visa", "retrieval_date": "2026-12-15", "method": "search-result excerpt", "content_hash": null, "status": "SNIPPET_ONLY", "categories": ["B1", "B2"], "supports": "passport valid at least six months beyond period of stay unless exempt by country-specific agreements; photo uploaded in DS-160; print confirmation page for interview"}, {"id": "TS-STUDENT", "title": "Student Visa", "authority": "U.S. Department of State", "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html", "retrieval_date": "2026-12-15", "method": "search-result excerpt", "content_hash": null, "status": "SNIPPET_ONLY", "categories": ["F1", "M1"], "supports": "Form I-20 from the school (SEVIS registration) for F-1 and M-1; DS-160 confirmation page printed for interview"}, {"id": "FAM-402-2", "title": "9 FAM 402.2 Visitors", "authority": "U.S. Department of State", "url": "https://fam.state.gov/FAM/09FAM/09FAM040202.html", "retrieval_date": null, "method": "not accessed (GPT and the Claude browser pane both reported access blocked or timed out)", "content_hash": null, "status": "SOURCE_PENDING", "categories": ["B1", "B2"]}, {"id": "FAM-402-5", "title": "9 FAM 402.5 Students and exchange visitors", "authority": "U.S. Department of State", "url": "https://fam.state.gov/FAM/09FAM/09FAM040205.html", "retrieval_date": null, "method": "not accessed", "content_hash": null, "status": "SOURCE_PENDING", "categories": ["F1", "M1", "J1"]}, {"id": "EMB-BR-VISAS", "title": "U.S. Embassy and Consulates in Brazil: Visas", "authority": "U.S. Mission Brazil", "url": "https://br.usembassy.gov/visas/", "retrieval_date": null, "method": "not accessed", "content_hash": null, "status": "SOURCE_PENDING", "categories": ["ALL"]}, {"id": "DS160-FORM", "title": "The actual DS-160 form (question wording and field list)", "authority": "U.S. Department of State (CEAC)", "url": "https://ceac.state.gov/genniv/", "retrieval_date": null, "method": "never inspected; AI4 must not automate CEAC login, CAPTCHA, certification or submission", "content_hash": null, "status": "SOURCE_PENDING", "categories": ["ALL"]}]}};
-
+/* A photograph appears here automatically when assets/fernanda.jpg is added to the site. */
+(function(){var im=new Image();im.alt="";im.onload=function(){var a=document.getElementById("av");a.textContent="";a.appendChild(im)};im.src="assets/fernanda.jpg"})();
 </script>
-<script>
-/* AI4 form-preparation engine: browser port of engine.py (same schema JSON, same messages).
-   Parity with engine.py is enforced by tests/test_parity.py. Rule-based, no network, no persistence. */
-(function (root) {
-  "use strict";
-  var MODE = "SYNTHETIC_ONLY";
-  var DNA = ["não se aplica", "nao se aplica", "n/a", "does not apply"];
-  var ENGLISH_OK = /^[A-Za-z0-9 .,'\-\/#&()@:;+\n]+$/;
-  function pad(n, w) { n = String(n); while (n.length < w) n = "0" + n; return n; }
-  function mk(y, m, d) { // calendar-valid date or null; stored as UTC midnight ms
-    var t = Date.UTC(y, m - 1, d), x = new Date(t);
-    return x.getUTCFullYear() === y && x.getUTCMonth() === m - 1 && x.getUTCDate() === d ? { t: t } : null;
-  }
-  function parseDate(s) {
-    s = String(s).trim(); var m;
-    if ((m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s))) return mk(+m[3], +m[2], +m[1]);
-    if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s))) return mk(+m[1], +m[2], +m[3]);
-    return null;
-  }
-  function iso(d) { var x = new Date(d.t); return pad(x.getUTCFullYear(), 4) + "-" + pad(x.getUTCMonth() + 1, 2) + "-" + pad(x.getUTCDate(), 2); }
-  function isDate(v) { return v && typeof v === "object" && !Array.isArray(v) && "t" in v; }
-  function addDays(d, n) { return { t: d.t + n * 86400000 }; }
-  function Interview(category, today, schema, sources) {
-    if (schema.categories.indexOf(category) < 0) throw new Error("categoria desconhecida: " + category);
-    this.schema = schema; this.sources = sources; this.category = category; this.today = today;
-    this.consent = false; this.skipped = {}; this.resolved = {}; this.answers = {}; this.log = [];
-    this.fields = schema.fields.filter(function (f) { return f.applies_to.indexOf(category) >= 0; });
-  }
-  var P = Interview.prototype;
-  P.giveConsent = function () { this.consent = true; };
-  P.field = function (id) { return this.schema.fields.filter(function (f) { return f.id === id; })[0]; };
-  P.visible = function (f) { var c = f.show_if; return !c || this.answers[c.field] === c.equals; };
-  P.has = function (id) { return Object.prototype.hasOwnProperty.call(this.answers, id); };
-  P.nextQuestion = function () {
-    for (var i = 0; i < this.fields.length; i++) { var f = this.fields[i];
-      if (this.visible(f) && !this.has(f.id) && !this.skipped[f.id]) return f; }
-    return null;
-  };
-  P.skipOptional = function (id) { if (!this.field(id).required) this.skipped[id] = true; };
-  P.answer = function (id, raw) {
-    if (!this.consent) return [false, "Consentimento necessário antes de registrar respostas."];
-    var f = this.field(id);
-    if (f.applies_to.indexOf(this.category) < 0) return [false, "Pergunta não se aplica a esta categoria."];
-    raw = String(raw).trim();
-    var r = this.coerce(f, raw), val = r[0], err = r[1];
-    this.log.push({ field: id, raw: raw, accepted: err === null });
-    if (err) return [false, err];
-    if (this.has(id) && !same(this.answers[id], val)) this.log.push({ field: id, conflict: [this.answers[id], val] });
-    delete this.resolved[id];
-    this.answers[id] = val;
-    return [true, "ok"];
-  };
-  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
-  P.coerce = function (f, raw) {
-    var t = f.type;
-    if (!raw) return [null, "Resposta vazia."];
-    if (DNA.indexOf(raw.toLowerCase()) >= 0 && t !== "bool" && t !== "enum") return ["Does Not Apply", null];
-    if (t === "date") { var d = parseDate(raw); return d ? [d, null] : [null, "Data inválida. Use dd/mm/aaaa."]; }
-    if (t === "date_list") {
-      var parts = raw.split(/[,;]/).filter(function (p) { return p.trim(); });
-      if (parts.length > 5) return [null, "Informe no máximo 5 datas."];
-      var ds = parts.map(parseDate);
-      if (ds.some(function (x) { return x === null; })) return [null, "Alguma data é inválida. Use dd/mm/aaaa."];
-      return [ds, null];
-    }
-    if (t === "int") return /^\d+$/.test(raw) && +raw > 0 ? [+raw, null] : [null, "Informe um número inteiro positivo."];
-    if (t === "bool") {
-      var l = raw.toLowerCase();
-      if (["sim", "s", "yes", "y"].indexOf(l) >= 0) return [true, null];
-      if (["não", "nao", "n", "no"].indexOf(l) >= 0) return [false, null];
-      return [null, "Responda sim ou não."];
-    }
-    if (t === "enum") { var v = raw.toUpperCase(); return f.enum.indexOf(v) >= 0 ? [v, null] : [null, "Opções: " + f.enum.join(", ")]; }
-    if (f.english_only !== false && !ENGLISH_OK.test(raw)) return [null, "O formulário oficial exige caracteres do alfabeto inglês (sem acentos). Copie exatamente como no documento oficial."];
-    return [raw, null];
-  };
-  P.resolveConflict = function (id) {
-    if (!this.has(id)) return false;
-    this.resolved[id] = true; this.log.push({ field: id, resolved: true }); return true;
-  };
-  P.missing = function () {
-    var self = this;
-    return this.fields.filter(function (f) { return self.visible(f) && f.required && !self.has(f.id); }).map(function (f) { return f.id; });
-  };
-  P.findings = function () {
-    var out = [], A = this.answers, T = this.today, self = this;
-    this.missing().forEach(function (id) { out.push(["error", "MISSING", id, "Resposta obrigatória ausente."]); });
-    this.log.forEach(function (e) { if (e.conflict && !self.resolved[e.field]) out.push(["error", "CONFLICT", e.field, "Respostas diferentes dadas para o mesmo campo; confirme qual é a correta."]); });
-    function d(k) { return isDate(A[k]) ? A[k] : null; }
-    var dob = d("date_of_birth"), iss = d("passport_issue_date"), exp = d("passport_expiry_date"), arr = d("intended_arrival_date");
-    if (dob && dob.t > T.t) out.push(["error", "DOB_FUTURE", "date_of_birth", "Data de nascimento no futuro."]);
-    if (iss && exp && iss.t >= exp.t) out.push(["error", "PASSPORT_DATES", "passport_expiry_date", "A validade é anterior à emissão."]);
-    if (exp && exp.t < T.t) out.push(["error", "PASSPORT_EXPIRED", "passport_expiry_date", "Passaporte vencido."]);
-    if (arr && arr.t < T.t) out.push(["error", "ARRIVAL_PAST", "intended_arrival_date", "A data de chegada já passou."]);
-    var stay = A.length_of_stay_days;
-    if (exp && arr && typeof stay === "number" && (this.category === "B1" || this.category === "B2")) {
-      if (exp.t < addDays(arr, stay + 183).t) out.push(["warning", "PASSPORT_SIX_MONTHS", "passport_expiry_date", "Para visitantes, a página oficial (TS-VISITOR, só trecho lido) indica validade de ~6 meses além da estadia, salvo isenções. Verifique na fonte oficial."]);
-    }
-    if (arr && exp && exp.t < arr.t) out.push(["error", "PASSPORT_BEFORE_ARRIVAL", "passport_expiry_date", "O passaporte vence antes da chegada."]);
-    if (Array.isArray(A.previous_us_visits)) A.previous_us_visits.forEach(function (v) { if (v.t > T.t) out.push(["error", "VISIT_FUTURE", "previous_us_visits", "Viagem anterior com data futura."]); });
-    if (A.official_only_questions === false) out.push(["error", "ACK", "official_only_questions", "É preciso entender que as perguntas de segurança são respondidas no site oficial."]);
-    if (A.applicant_confirms === false) out.push(["error", "NOT_CONFIRMED", "applicant_confirms", "Sem confirmação, o resumo não pode ser finalizado."]);
-    if (A.third_party_help === true) out.push(["info", "THIRD_PARTY", "third_party_help", "O terceiro deve ser informado na página 'Sign and Submit' do formulário oficial (DS160-FAQ)."]);
-    return out;
-  };
-  P.ready = function () { return !this.findings().some(function (f) { return f[0] === "error"; }) && this.answers.applicant_confirms === true; };
-  function show(v) {
-    if (Array.isArray(v)) return v.map(show).join(", ");
-    if (isDate(v)) return iso(v);
-    if (v === true) return "True"; if (v === false) return "False";
-    return String(v);
-  }
-  P.worksheet = function () {
-    if (!this.ready()) throw new Error("Há pendências ou falta confirmação do solicitante.");
-    var L = ["APPLICATION PREPARATION WORKSHEET (NOT THE DS-160; NOT FILED; NOT AN OFFICIAL DOCUMENT)",
-      "Category entered by applicant: " + this.category + " | Prepared " + iso(this.today) + " | Engine mode: " + MODE + " (synthetic data only)", "",
-      "This worksheet only organises the applicant's own answers. It does not reproduce the official DS-160, whose question wording is not verified here.",
-      "The applicant must complete, sign and certify the official application personally at the official State Department site, and must not rely on this sheet for eligibility.",
-      "Prepared with AI4 preparation assistance. The official instructions require any third party who helps an applicant unable to complete the form alone to be named on the Sign and Submit page.",
-      "Answers must be in English characters (full name may also be given in the native alphabet).", ""];
-    var mod = null, self = this;
-    this.fields.forEach(function (f) {
-      if (!self.has(f.id)) return;
-      if (f.module !== mod) { mod = f.module; L.push(""); L.push("== " + mod.split("_").slice(1).join("_").toUpperCase().replace(/_/g, " ") + " =="); }
-      L.push("- " + f.english_label + ": " + show(self.answers[f.id]) + "   [" + f.requirement_status.replace(/_/g, " ") + " | " + f.source + "]");
-    });
-    L.push(""); L.push("AFTER THIS WORKSHEET: go to the official State Department application, enter these answers yourself, answer the security and background questions yourself, click Sign Application yourself, then print and keep the confirmation page. Contact the embassy or consulate to schedule any interview (DS160-FAQ).");
-    return L.join("\n");
-  };
-  root.AI4Engine = { MODE: MODE, Interview: Interview, parseDate: parseDate, iso: iso, mkDate: mk, show: show, isDate: isDate };
-  if (typeof module !== "undefined") module.exports = root.AI4Engine;
-})(typeof window !== "undefined" ? window : globalThis);
-
-</script>
-<script>
-/* AI4 Immigration, first commercial demo. Rule-based; synthetic data only; in-memory state (nothing is stored or sent). */
-(function () {
-  "use strict";
-  var E = window.AI4Engine, D = window.AI4DATA, SCHEMA = D.schema, SOURCES = D.sources.sources;
-  var FEE = "Os honorários advocatícios e as condições de atendimento são tratados diretamente com a Dra. Fernanda Nogueira Grossi Maia.";
-  var CATS = [
-    { c: "B2", t: "Turismo ou visita", d: "Visto B2. Viagem a passeio, visita a familiares ou amigos." },
-    { c: "B1", t: "Negócios", d: "Visto B1. Reuniões, conferências, negociações (sem trabalho remunerado nos EUA)." },
-    { c: "F1", t: "Estudos acadêmicos", d: "Visto F-1. Exige o formulário I-20 da escola." },
-    { c: "M1", t: "Curso técnico ou profissionalizante", d: "Visto M-1. Exige o formulário I-20 da escola." },
-    { c: "J1", t: "Intercâmbio", d: "Visto J-1. Exige o formulário DS-2019 do programa." }
-  ];
-  var GLOSS = {
-    given_name: [["FNU", "Sigla do formulário oficial para passaporte sem nome próprio. A regra consta nas instruções oficiais; o passaporte é o documento de referência."]],
-    sex_at_birth: [["Sexo ao nascer", "As instruções oficiais pedem o sexo ao nascer, mesmo que o passaporte indique outra coisa."]],
-    visa_category: [["B1, B2, F-1, M-1, J-1", "B1 negócios, B2 turismo ou visita, F-1 estudante acadêmico, M-1 estudante técnico, J-1 intercâmbio. Escolher a categoria correta pode exigir profissional habilitado nos EUA."]],
-    previous_us_visits: [["Does Not Apply", "Se não houver viagens anteriores, o sistema registra 'Does Not Apply' (não se aplica)."]],
-    sevis_id: [["SEVIS", "Sistema do governo dos EUA que registra estudantes e participantes de intercâmbio. O número consta no I-20 ou no DS-2019."], ["I-20 e DS-2019", "I-20: documento emitido pela escola (F-1 e M-1). DS-2019: documento do programa de intercâmbio (J-1)."]],
-    school_name_address: [["I-20 e DS-2019", "Copie nome e endereço exatamente como constam no I-20 (F-1, M-1) ou no DS-2019 (J-1)."]],
-    third_party_help: [["Sign and Submit", "Última página do formulário oficial. Se um terceiro ajudou porque o solicitante não consegue preencher sozinho, ele deve ser identificado ali. A assinatura é sempre do solicitante, salvo exceções oficiais."]],
-    official_only_questions: [["CEAC", "Site oficial do Departamento de Estado onde o DS-160 é preenchido e enviado. A AI4 não acessa esse site nem automatiza nada nele."]],
-    passport_expiry_date: [["Validade do passaporte", "Para visitantes, a página oficial indica validade de pelo menos seis meses além da estadia, salvo isenções. Confirme na fonte oficial."]]
-  };
-  var MODNAME = { "1_identificacao": "Identificação", "2_passaporte": "Passaporte", "3_viagem": "Plano de viagem", "4_viagens_anteriores": "Viagens anteriores", "5_emprego_estudo": "Emprego e estudo", "6_familia": "Família", "7_financiamento": "Financiamento", "8_contatos_eua": "Contatos nos EUA", "9_perguntas_adicionais": "Perguntas adicionais", "10_revisao": "Revisão e confirmação" };
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function today() { var n = new Date(); return E.mkDate(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
-  function plus(d, days) { return { t: d.t + days * 86400000 }; }
-  function br(d) { var x = new Date(d.t), p = function (n) { return (n < 10 ? "0" : "") + n; }; return p(x.getUTCDate()) + "/" + p(x.getUTCMonth() + 1) + "/" + x.getUTCFullYear(); }
-
-  var state = { brand: { name: "AI4 Immigration", color: "#0f4c81", tag: "" }, iv: null, cur: null, err: "", requested: false, cases: null, sel: null, reviewed: {}, toast: "" };
-
-  /* ---------- synthetic applicants ---------- */
-  function script(T, o) {
-    var s = { surname: "EXEMPLO", given_name: "MARIA", full_name_native: "Maria Exemplo", sex_at_birth: "female", date_of_birth: "14/03/1990", country_of_birth: "Brazil", nationality: "Brazilian",
-      passport_number: "XX000000", passport_issue_date: br(plus(T, -365)), passport_expiry_date: br(plus(T, 365 * 5)), intended_arrival_date: br(plus(T, 90)), length_of_stay_days: "14",
-      us_stay_address: "Synthetic Hotel, 1 Example Street, Orlando FL", previous_us_visits: "Não se aplica", current_occupation: "Teacher", employer_or_school: "Example School",
-      employer_or_school_address: "Rua Exemplo 1, Belo Horizonte MG, Brazil", education_history: "Federal University, 2008-2012", marital_status: "single", who_pays: "self",
-      us_contact_name: "Synthetic Hotel", sevis_id: "N0000000000", school_name_address: "Example College, 1 Main St, Boston MA", official_only_questions: "sim", third_party_help: "não", applicant_confirms: "sim" };
-    for (var k in o) s[k] = o[k];
-    return s;
-  }
-  function run(cat, sc, limit) {
-    var iv = new E.Interview(cat, today(), SCHEMA, D.sources); iv.giveConsent(); iv.answer("visa_category", cat);
-    var n = 0;
-    for (var i = 0; i < iv.fields.length; i++) { var f = iv.fields[i]; if (!iv.visible(f) || iv.has(f.id)) continue;
-      if (limit && n >= limit) break; if (sc[f.id] !== undefined) { iv.answer(f.id, sc[f.id]); n++; } else if (!limit) iv.skipOptional(f.id); }
-    return iv;
-  }
-  function buildCases() {
-    var T = today(), list = [];
-    function add(id, name, cat, iv, extra) { list.push({ id: id, name: name, cat: cat, iv: iv, requested: !!(extra && extra.req), note: extra && extra.note || "" }); }
-    add("SYN-001", "Maria Exemplo", "B2", run("B2", script(T, {})));
-    add("SYN-002", "João Amostra", "B1", run("B1", script(T, { surname: "AMOSTRA", given_name: "JOAO" }), 11), { note: "Parou no módulo de viagem." });
-    var ana = run("F1", script(T, { surname: "TESTE", given_name: "ANA", passport_expiry_date: br(plus(T, 80)) })); add("SYN-003", "Ana Teste", "F1", ana, { note: "Passaporte vence antes da chegada." });
-    var car = run("J1", script(T, { surname: "MODELO", given_name: "CARLOS", third_party_help: "sim" })); add("SYN-004", "Carlos Modelo", "J1", car, { req: true, note: "Informou ajuda de terceiro." });
-    var bea = run("M1", script(T, { surname: "FICTICIA", given_name: "BEATRIZ" })); bea.answer("nationality", "Argentine"); add("SYN-005", "Beatriz Fictícia", "M1", bea, { note: "Mudou a nacionalidade; confirmar." });
-    add("SYN-006", "Pedro Simulado", "B2", run("B2", script(T, { surname: "SIMULADO", given_name: "PEDRO", passport_expiry_date: br(plus(T, 90 + 14 + 60)) })), { req: true, note: "Passaporte perto do limite de seis meses." });
-    return list;
-  }
-  function stats(iv) {
-    var vis = iv.fields.filter(function (f) { return iv.visible(f) && !iv.skipped[f.id]; }), ans = vis.filter(function (f) { return iv.has(f.id); }).length;
-    var fs = iv.findings(), errs = fs.filter(function (x) { return x[0] === "error"; });
-    return { pct: Math.round(100 * ans / vis.length), missing: iv.missing().length, incons: errs.filter(function (x) { return x[1] !== "MISSING"; }).length, warn: fs.filter(function (x) { return x[0] === "warning"; }).length, ready: iv.ready(), fs: fs };
-  }
-  function getCases() { if (!state.cases) state.cases = buildCases(); return state.cases; }
-
-  /* ---------- helpers ---------- */
-  function field(iv, id) { return iv.field(id); }
-  function srcChip(id, short) { var s = SOURCES.filter(function (x) { return x.id === id; })[0]; var st = s ? s.status : "SOURCE_PENDING"; return '<span class="chip ' + (st === "SOURCE_PENDING" ? "warn" : st === "FETCHED_SUMMARY" ? "ok" : "gray") + '" title="' + esc(s ? s.title : id) + '">' + (short ? "" : esc(id) + " · ") + st.replace(/_/g, " ") + "</span>"; }
-  function findHtml(fs, iv, actions) {
-    if (!fs.length) return '<div class="find info"><span class="t">Nenhuma pendência encontrada.</span></div>';
-    return fs.map(function (f) { var fl = iv.field(f[2]); var label = fl ? (MODNAME[fl.module] + " · " + fl.english_label) : f[2];
-      var btn = actions && fl ? '<button class="btn ghost" data-edit="' + f[2] + '">Corrigir</button>' + (f[1] === "CONFLICT" ? ' <button class="btn ghost" data-resolve="' + f[2] + '">Confirmar resposta atual</button>' : "") : "";
-      return '<div class="find ' + f[0] + '"><span class="chip ' + (f[0] === "error" ? "err" : f[0] === "warning" ? "warn" : "") + '">' + (f[0] === "error" ? "Erro" : f[0] === "warning" ? "Atenção" : "Info") + '</span><span class="t"><b>' + esc(label) + "</b><br>" + esc(f[3]) + "</span>" + btn + "</div>"; }).join("");
-  }
-  function toast(m) { var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3800); }
-  function download(name, text) { var b = new Blob([text], { type: "text/plain;charset=utf-8" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
-  function printEl(el) { el.classList.add("print-target"); document.body.classList.add("printing"); window.print(); setTimeout(function () { document.body.classList.remove("printing"); el.classList.remove("print-target"); }, 400); }
-  function sheetBlock(iv, id) {
-    var ws = iv.worksheet();
-    return '<div id="' + id + '"><div class="stamp">PLANILHA DE PREPARAÇÃO · NÃO É O DS-160 · NÃO FOI ENVIADA · DADOS SINTÉTICOS</div><pre class="sheet">' + esc(ws) + "</pre></div>";
-  }
-  function newIv(cat) { var iv = new E.Interview(cat, today(), SCHEMA, D.sources); iv.giveConsent(); iv.answer("visa_category", cat); return iv; }
-
-  /* ---------- views ---------- */
-  var views = {};
-  views.home = function () {
-    return '<section class="hero" id="study"><span class="chip">Gratuito · Pesquisa e estudo</span><h1>Venha estudar comigo. Sem custo.</h1>' +
-      '<p class="lead">Estou abrindo meu trabalho de pesquisa e desenvolvimento para estudantes interessados em inteligência artificial, direito, matemática e no futuro da prática profissional independente.</p>' +
-      '<p class="lead">Não há mensalidade, assinatura nem taxa de participação. Quero estudantes curiosos, dispostos a aprender, experimentar e construir junto comigo.</p>' +
-      '<p class="lead">Vamos trabalhar em perguntas de pesquisa reais, desenvolver ferramentas e explorar como a IA pode ajudar pessoas a se tornarem microempresas independentes.</p>' +
-      '<p class="lead"><b>Traga sua curiosidade. Vamos aprender juntos.</b></p>' +
-      '<p class="lead" lang="en" style="font-size:16px">Come study with me. I am opening my research and development work to students interested in artificial intelligence, law, mathematics and the future of independent professional practice. There are no tuition fees, subscriptions or participation charges. I simply want curious students who are willing to learn, experiment and build alongside me. We will work on real research questions, develop tools and explore how AI can empower individuals to become independent microenterprises. <b>Bring your curiosity. Let us learn together.</b></p>' +
-      '<div class="card" style="margin:14px 0;text-align:left"><h3>Participação e esclarecimento</h3>' +
-      '<p>O estudo colaborativo é totalmente gratuito e é um projeto educacional e de pesquisa. Participa do LEGAL a Dra. <a href="fernanda/">Fernanda Nogueira Grossi Maia</a>, advogada em Belo Horizonte (MG), nos limites do perfil que ela própria aprovou. Participar do estudo não é contratar serviços jurídicos, não cria relação advogado-cliente e não é aconselhamento jurídico. Quem precisar de atendimento profissional trata honorários e condições diretamente com a advogada.</p>' +
-      '<p><b>Sobre vir estudar nos Estados Unidos.</b> Estudar conosco não custa nada. Quem quiser vir aos Estados Unidos para estudar o que for precisará, além disso, solicitar por conta própria o visto de estudante, com admissão em uma instituição de ensino autorizada pelo governo americano. O estudo colaborativo é gratuito, mas não é um curso com credencial e não concede visto, admissão nem status migratório. O ambiente prático AI4 Immigration, abaixo, ajuda apenas a organizar informações para esse pedido; a decisão e o envio são sempre seus. Neste momento a ferramenta AI4 Immigration também não é cobrada.</p>' +
-      '<p lang="en" style="font-size:15px"><b>About coming to the United States to study.</b> Studying with us costs nothing. Anyone who wants to come to the United States to study, whatever the subject, must also apply for a student visa on their own, with admission to an institution authorised by the US government. The collaborative study is free, but it is not a credentialed course and does not grant a visa, admission or immigration status. The AI4 Immigration practice environment below only helps organise information for that application; the decision and the filing are always yours. At this point the AI4 Immigration tool is not charged for either.</p>' +
-      '<p lang="en" style="font-size:15px">The collaborative study is entirely free and is an educational and research project. Dr. <a href="fernanda/">Fernanda Nogueira Grossi Maia</a>, a lawyer in Belo Horizonte (MG), takes part within the scope of the profile she approved. Taking part in the study is not hiring legal services, creates no lawyer-client relationship and is not legal advice. Anyone needing professional services deals with the lawyer directly on fees and terms.</p></div>' +
-      '<p class="note">Pablo Nogueira Grossi · G6 LLC · dm3-lab</p>' +
-      '<div class="btns"><a class="btn big" href="https://g6llc.github.io/" rel="noopener" id="ctaContact">Fale diretamente com o Pablo (contato pelo site da G6 LLC)</a><a class="btn sec" href="#/preencher" id="ctaMain">Ver o ambiente prático: AI4 Immigration</a></div></section>' +
-      '<section class="hero"><span class="chip">Ambiente prático de aprendizagem · Brasil</span><h1>Prepare as informações do seu visto americano, com calma e em português.</h1>' +
-      '<p class="lead">A AI4 faz perguntas uma de cada vez, explica os termos, prepara suas respostas em inglês e aponta o que falta ou não bate. Você revisa tudo e envia pelo site oficial, com a sua assinatura.</p>' +
-      '<div class="btns"><a class="btn big" href="#/preencher" id="ctaMain2">Preencher meu formulário com AI4</a><button class="btn sec" id="ctaDemo">Ver demonstração com um clique</button></div></section>' +
-      '<div class="grid g3"><div class="card"><h3>1. Responda em português</h3><p>Uma pergunta por vez, com explicação dos termos que costumam gerar dúvida.</p></div>' +
-      '<div class="card"><h3>2. Revise com segurança</h3><p>A AI4 mostra o que falta, o que está inconsistente e deixa você corrigir antes de gerar a planilha.</p></div>' +
-      '<div class="card"><h3>3. Envie pelo site oficial</h3><p>A planilha em inglês é só um apoio. Você preenche, assina e envia no site oficial. A AI4 nunca envia nada por você.</p></div></div>' +
-      '<div class="card" style="margin-top:14px"><h3>O que esta demonstração é, e o que não é</h3><p class="note">É um protótipo de preparação com <b>regras determinísticas</b>. Não é uma IA generativa conectada, não reproduz o texto das perguntas do DS-160 (essas fontes ainda estão pendentes de verificação), não dá parecer jurídico e não acessa nenhum site do governo. Use somente dados fictícios.</p></div>';
-  };
-  views.preencher = function () {
-    var iv = state.iv;
-    if (!iv) {
-      return '<div class="q"><h1 style="font-size:30px">Qual é o objetivo da sua viagem?</h1><p class="lead" style="font-size:17px">Escolha a opção mais próxima. Se tiver dúvida sobre a categoria correta, converse com um profissional habilitado.</p>' +
-        '<div class="grid g2" role="group" aria-label="Objetivo da viagem">' + CATS.map(function (c) { return '<button class="opt" data-cat="' + c.c + '" style="text-align:left"><b>' + c.t + '</b><br><span class="note">' + c.d + "</span></button>"; }).join("") + "</div>" +
-        '<div class="card" style="margin-top:16px"><label><input type="checkbox" id="consent"> Entendo que isto é uma <b>demonstração com dados fictícios</b>. Não vou digitar dados reais. Nada é salvo nem enviado.</label></div>' +
-        '<div class="btns"><button class="btn" id="startBtn" disabled>Começar</button><button class="btn sec" id="ctaDemo">Demonstração com um clique</button></div></div>';
-    }
-    if (state.cur === "review") return views.review();
-    var f = iv.field(state.cur) || iv.nextQuestion();
-    if (!f) { state.cur = "review"; return views.review(); }
-    var vis = iv.fields.filter(function (x) { return iv.visible(x); }), ans = vis.filter(function (x) { return iv.has(x.id); }).length, pct = Math.round(100 * ans / vis.length);
-    var cur = iv.has(f.id) ? iv.answers[f.id] : "", curRaw = cur === "" ? "" : curText(cur);
-    var input;
-    if (f.type === "enum") input = '<div class="opts" role="group">' + f.enum.map(function (o) { return '<button class="opt" data-pick="' + o + '" aria-pressed="' + (curRaw === o) + '">' + enumLabel(f.id, o) + "</button>"; }).join("") + "</div>";
-    else if (f.type === "bool") input = '<div class="opts"><button class="opt" data-pick="sim" aria-pressed="' + (curRaw === "True") + '">Sim</button><button class="opt" data-pick="não" aria-pressed="' + (curRaw === "False") + '">Não</button></div>';
-    else input = '<input type="text" id="ans" autocomplete="off" inputmode="' + (f.type === "int" ? "numeric" : "text") + '" value="' + esc(curRaw === "True" || curRaw === "False" ? "" : curRaw) + '" aria-describedby="err" placeholder="' + (f.type === "date" ? "dd/mm/aaaa" : f.type === "date_list" ? "dd/mm/aaaa, dd/mm/aaaa ou: Não se aplica" : "") + '">';
-    var gl = (GLOSS[f.id] || []).map(function (g) { return '<details class="gl"><summary>O que é: ' + esc(g[0]) + '</summary><p>' + esc(g[1]) + '</p><p class="note">Explicação da AI4, não é texto oficial.</p></details>'; }).join("");
-    var idx = vis.indexOf(f);
-    return '<div class="q"><div class="row"><span class="chip">' + MODNAME[f.module] + '</span><span class="sp"></span><span class="note">' + ans + " de " + vis.length + ' respondidas</span></div>' +
-      '<div class="prog" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" style="margin:8px 0 18px"><div style="width:' + pct + '%"></div></div>' +
-      '<div class="qtext" id="qt">' + esc(f.question_pt) + "</div>" + (f.explain_pt ? '<p class="note">' + esc(f.explain_pt) + "</p>" : "") +
-      '<div class="en"><b>Em inglês no worksheet:</b> ' + esc(f.english_label) + (f.english_only !== false && f.type === "text" ? ". Digite a resposta em inglês, sem acentos." : "") + "</div>" + gl +
-      input + '<div class="err-msg" id="err" role="alert">' + esc(state.err) + '</div>' +
-      '<div class="btns"><button class="btn ghost" id="backBtn"' + (idx <= 0 && ans === 0 ? " disabled" : "") + '>Voltar</button>' +
-      (f.type === "enum" || f.type === "bool" ? "" : '<button class="btn" id="nextBtn">Continuar</button>') +
-      (!f.required ? '<button class="btn ghost" id="skipBtn">Pular (opcional)</button>' : "") + '<span class="sp"></span><button class="btn ghost" id="toReview">Ir para a revisão</button></div></div>';
-  };
-  function curText(v) { return E.show(v) === "Does Not Apply" ? "Não se aplica" : (Array.isArray(v) ? v.map(function (d) { return br(d); }).join(", ") : E.isDate(v) ? br(v) : E.show(v)); }
-  function enumLabel(id, o) { if (id === "visa_category") { var c = CATS.filter(function (x) { return x.c === o; })[0]; return c ? c.c + " · " + c.t : o; } var m = { MALE: "Masculino", FEMALE: "Feminino", SINGLE: "Solteiro(a)", MARRIED: "Casado(a)", DIVORCED: "Divorciado(a)", WIDOWED: "Viúvo(a)", OTHER: "Outro", SELF: "Eu mesmo(a)" }; if (id === "who_pays" && o === "OTHER") return "Outra pessoa"; return m[o] || o; }
-
-  views.review = function () {
-    var iv = state.iv, fs = iv.findings(), s = stats(iv), rows = "", mod = "";
-    iv.fields.forEach(function (f) { if (!iv.has(f.id)) return; if (f.module !== mod) { mod = f.module; rows += '<tr><th colspan="3" style="padding-top:18px">' + MODNAME[mod] + "</th></tr>"; }
-      var v = iv.answers[f.id]; rows += "<tr><td>" + esc(f.english_label) + '</td><td><b>' + esc(f.type === "bool" ? (v ? "Sim" : "Não") : E.show(v) === "Does Not Apply" ? "Does Not Apply" : Array.isArray(v) || E.isDate(v) ? E.show(v) : E.show(v)) + '</b></td><td><button class="btn ghost" data-edit="' + f.id + '">Editar</button></td></tr>'; });
-    var done = iv.ready();
-    return '<div class="q" style="max-width:860px"><h1 style="font-size:30px">Revisão das suas respostas</h1><div class="prog" style="margin:8px 0 16px"><div style="width:' + s.pct + '%"></div></div>' +
-      "<h3>Pendências e inconsistências</h3>" + findHtml(fs, iv, true) +
-      '<h3 style="margin-top:20px">Respostas</h3><div class="card tw"><table><thead><tr><th>Campo (inglês)</th><th>Resposta</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
-      (iv.missing().length ? '<div class="btns"><button class="btn" id="continueMissing">Responder o que falta</button></div>' : "") +
-      (done ? '<h2>Planilha de preparação</h2><div id="wsWrap">' + sheetBlock(iv, "sheetA") + '</div><div class="btns noprint"><button class="btn" id="printBtn">Imprimir ou salvar em PDF</button><button class="btn sec" id="dlBtn">Baixar .txt</button><button class="btn sec" id="helpBtn"' + (state.requested ? " disabled" : "") + ">" + (state.requested ? "Pedido registrado nesta demonstração" : "Solicitar auxílio profissional") + "</button></div>" +
-        '<div class="card" style="margin-top:14px"><h3>Próximo passo: o site oficial</h3><p>Abra o site oficial do Departamento de Estado, digite estas respostas você mesmo(a), responda você mesmo(a) às perguntas de segurança, clique em "Sign Application" e guarde a página de confirmação. Entre em contato com a embaixada ou o consulado para saber se haverá entrevista. A AI4 não faz login, não resolve CAPTCHA, não assina e não envia.</p></div>' :
-        '<div class="card" style="margin-top:16px"><h3>Planilha ainda indisponível</h3><p>Ela só é gerada quando não houver pendências e você confirmar que revisou e que as respostas são suas.</p></div>') +
-      '<div class="btns"><button class="btn ghost" id="restartBtn">Recomeçar</button></div></div>';
-  };
-
-  views.profissional = function () {
-    var cs = getCases(), all = cs.slice();
-    if (state.iv && state.iv.consent) all.unshift({ id: "SESSÃO", name: "Sessão atual (demo)", cat: state.iv.category, iv: state.iv, requested: state.requested, note: "Criado na tela 'Preencher'." });
-    var S = all.map(function (c) { return stats(c.iv); });
-    var cnt = function (fn) { return all.filter(function (c, i) { return fn(c, S[i]); }).length; };
-    var h = '<h1 style="font-size:32px">Painel profissional</h1><p class="lead" style="font-size:17px">Visão de uma equipe (por exemplo, a Dra. Fernanda ou uma empresa de assessoria) acompanhando solicitantes. Todos os casos abaixo são fictícios e gerados pelo mesmo motor de regras.</p>' +
-      '<div class="grid g3"><div class="card"><div class="stat">' + all.length + '</div>Solicitantes</div><div class="card"><div class="stat">' + cnt(function (c, s) { return s.ready; }) + '</div>Planilhas prontas</div><div class="card"><div class="stat">' + cnt(function (c, s) { return s.missing > 0; }) + '</div>Com informação faltando</div><div class="card"><div class="stat">' + cnt(function (c, s) { return s.incons > 0; }) + '</div>Com inconsistências</div><div class="card"><div class="stat">' + cnt(function (c) { return c.requested; }) + "</div>Aguardando auxílio profissional</div></div>" +
-      '<h2>Solicitantes</h2><div class="card tw"><table class="cases"><thead><tr><th>Caso</th><th>Categoria</th><th>Progresso</th><th>Falta</th><th>Inconsist.</th><th>Situação</th></tr></thead><tbody>' +
-      all.map(function (c, i) { var s = S[i], st = c.requested ? '<span class="chip warn">Aguardando auxílio</span>' : s.ready ? '<span class="chip ok">Planilha pronta</span>' : s.missing ? '<span class="chip gray">Em preenchimento</span>' : '<span class="chip err">Revisar</span>';
-        return '<tr class="click" data-case="' + i + '" tabindex="0"><td><b>' + esc(c.name) + '</b><br><span class="note">' + esc(c.id) + " · sintético</span></td><td>" + c.cat + '</td><td style="min-width:110px"><div class="prog"><div style="width:' + s.pct + '%"></div></div><span class="note">' + s.pct + '%</span></td><td>' + s.missing + "</td><td>" + s.incons + (s.warn ? ' <span class="chip warn">+' + s.warn + " aviso</span>" : "") + "</td><td>" + st + "</td></tr>"; }).join("") + "</tbody></table></div>";
-    var sel = state.sel != null && all[state.sel] ? all[state.sel] : null;
-    if (sel) { var s = stats(sel.iv); h += '<h2>Caso: ' + esc(sel.name) + ' <span class="chip">' + sel.cat + "</span></h2>" + (sel.note ? '<p class="note">' + esc(sel.note) + "</p>" : "") + findHtml(s.fs, sel.iv, false) +
-      (s.ready ? '<div class="card" style="margin-top:12px"><h3>Planilha preparada</h3>' + sheetBlock(sel.iv, "sheetB") + '<div class="btns noprint"><button class="btn" id="printCase">Imprimir</button><button class="btn sec" id="markRev">' + (state.reviewed[sel.id] ? "Revisado nesta demonstração" : "Marcar como revisado") + "</button></div></div>" : '<p class="note">A planilha deste caso só é gerada sem pendências e com confirmação do solicitante.</p>') +
-      '<h3 style="margin-top:16px">Fontes usadas por este caso</h3><div class="pill-h">' + usedSources(sel.iv).map(srcChip).join("") + "</div>"; }
-    h += '<h2>Fontes e verificações pendentes</h2><div class="card tw"><table><thead><tr><th>Fonte</th><th>Estado</th><th>Pendência</th></tr></thead><tbody>' + SOURCES.map(function (s) {
-      var pend = s.status === "SOURCE_PENDING" ? "Não acessada. Nenhuma orientação pode derivar dela até ser verificada." : s.status === "SNIPPET_ONLY" ? "Apenas trecho de busca. Ler a página oficial completa." : "Resumo lido em " + s.retrieval_date + ". Sem data de revisão na página e sem hash do arquivo.";
-      return "<tr><td><b>" + esc(s.id) + "</b><br><span class=\"note\">" + esc(s.title) + '</span></td><td>' + srcChip(s.id, true) + "</td><td>" + esc(pend) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
-      '<p class="note">Nenhuma pergunta oficial do DS-160 foi inspecionada (fonte DS160-FORM pendente). As planilhas organizam respostas do solicitante e não reproduzem o formulário.</p>';
-    return h;
-  };
-  function usedSources(iv) { var u = {}; iv.fields.forEach(function (f) { if (iv.has(f.id)) u[f.source] = 1; }); return Object.keys(u); }
-
-  views.empresas = function () {
-    var b = state.brand;
-    var segs = [["Empresas de assessoria de vistos", "Triagem padronizada antes do atendimento humano."], ["Escritórios de advocacia", "Informações organizadas para o advogado revisar, sem refazer a coleta."], ["Agências de intercâmbio", "Preparação para F-1, M-1 e J-1 com SEVIS e dados da escola desde o início."], ["Consultorias de imigração", "Pendências e inconsistências visíveis por caso, em um painel."], ["Agências de viagens", "Apoio ao cliente de turismo (B2) que pergunta como se preparar."]];
-    return '<section class="hero"><span class="chip">Para empresas</span><h1>AI4 Immigration para Empresas</h1><p class="lead">Tecnologia para quem já atende clientes de visto e imigração. A AI4 padroniza a coleta de informações e organiza o trabalho repetitivo. O atendimento, a responsabilidade profissional e a relação com o cliente continuam com você.</p>' +
-      '<div class="btns"><a class="btn big" href="#/preencher">Ver a experiência do cliente</a><a class="btn sec" href="#/profissional">Ver o painel profissional</a></div></section>' +
-      "<h2>Para quem é</h2><div class='grid g3'>" + segs.map(function (s) { return '<div class="card"><h3>' + s[0] + "</h3><p>" + s[1] + "</p></div>"; }).join("") + "</div>" +
-      "<h2>O que a ferramenta faz</h2><div class='grid g2'><div class='card'><h3>Padronizar a coleta</h3><p>Todo cliente responde as mesmas perguntas, na mesma ordem, em português, com explicações.</p></div><div class='card'><h3>Preparar as informações</h3><p>As respostas viram uma planilha em inglês, pronta para revisão profissional.</p></div><div class='card'><h3>Reduzir trabalho administrativo repetitivo</h3><p>Dados faltantes, datas incoerentes e respostas conflitantes aparecem antes de chegarem à sua equipe.</p></div><div class='card'><h3>Manter a assinatura com o cliente</h3><p>O solicitante revisa, assina e envia pelo site oficial. A AI4 não faz login, não resolve CAPTCHA, não assina e não envia.</p></div></div>" +
-      '<p class="note">Não apresentamos estimativas de economia de tempo ou de custo. Elas só serão publicadas quando houver medições reais.</p>' +
-      '<h2>Demonstração de marca própria (white-label)</h2><div class="grid g2"><div class="card"><label class="f" for="wlName">Nome da sua empresa</label><input type="text" id="wlName" value="' + esc(b.name === "AI4 Immigration" ? "Vistos Exemplo" : b.name) + '"><label class="f" for="wlTag">Frase de apresentação</label><input type="text" id="wlTag" value="' + esc(b.tag || "Seu visto, com acompanhamento de especialistas.") + '"><label class="f" for="wlColor">Cor principal</label><input type="color" id="wlColor" value="' + esc(b.color) + '" style="width:80px;height:44px;border:0;background:none">' +
-      '<div class="btns"><button class="btn" id="wlApply">Abrir a demonstração com esta marca</button><button class="btn ghost" id="wlReset">Voltar à marca AI4</button></div></div>' +
-      '<div class="brandbox" aria-label="Prévia"><div class="bh" id="wlPrevH" style="background:' + esc(b.color) + '">' + esc(b.name === "AI4 Immigration" ? "Vistos Exemplo" : b.name) + '</div><div class="bb"><h3 id="wlPrevT">' + esc(b.tag || "Seu visto, com acompanhamento de especialistas.") + '</h3><p class="note">Prévia da tela inicial do cliente com a marca do parceiro.</p><span class="btn" id="wlPrevB" style="background:' + esc(b.color) + '">Preencher meu formulário</span></div><div class="bf">Tecnologia: AI4 · G6 LLC. Demonstração sintética.</div></div></div>' +
-      "<h2>Linha de produtos (em definição)</h2><div class='card tw'><table><thead><tr><th>Produto</th><th>Quem usa</th></tr></thead><tbody><tr><td><b>AI4 Immigration</b></td><td>Empresas de assessoria de vistos</td></tr><tr><td><b>AI4 White Label</b></td><td>Prestadores de serviço de imigração estabelecidos, sob marca própria</td></tr><tr><td><b>AI4 Professional</b></td><td>Escritórios de advocacia</td></tr><tr><td><b>AI4 + ME</b></td><td>Organizações que gerenciam vários solicitantes e documentos</td></tr><tr><td><b>Consultas profissionais</b></td><td>Prestadas pela Dra. Fernanda, de forma independente da AI4</td></tr></tbody></table></div><p class='note'>Condições comerciais e preços: a definir por Pablo Grossi (G6 LLC). Nenhum valor é apresentado nesta demonstração.</p>" +
-      "<h2>Limites e pendências antes de uso real</h2><div class='card'><ul style='margin:0;padding-left:20px'><li>Hoje é um protótipo de regras determinísticas, sem IA generativa conectada, com dados sintéticos apenas.</li><li>As perguntas oficiais do DS-160, 9 FAM 402.2, 9 FAM 402.5 e a página da embaixada ainda não foram verificadas diretamente. Veja o painel de fontes.</li><li>O Departamento de Estado descreve situações em que terceiros podem ajudar no preenchimento. O solicitante mantém a revisão e a assinatura. Cada parceiro deve confirmar com assessoria jurídica qualificada o que sua atividade permite.</li><li>Antes de qualquer uso com clientes reais: revisão profissional, de segurança e de privacidade (LGPD), e regulatória.</li></ul></div>";
-  };
-
-  views.fernanda = function () {
-    return '<h1 style="font-size:32px">Dra. Fernanda Nogueira Grossi Maia</h1><p class="lead" style="font-size:17px">Advogada · Belo Horizonte, MG</p><div class="stamp" style="max-width:520px">PERFIL EM RASCUNHO · SUJEITO À APROVAÇÃO DELA</div>' +
-      '<div class="grid g2"><div class="card"><h3>Atendimento</h3><p>Consultas e contratação são tratadas diretamente por ela.</p><p><b>' + esc(FEE) + '</b></p><p class="note">Contato de atendimento: a ser informado e confirmado pela Dra. Fernanda antes de qualquer divulgação.</p></div>' +
-      '<div class="card"><h3>Perfil profissional</h3><p>Áreas de atuação, número da OAB, formação e experiência: <b>a serem informados e aprovados por ela</b>. Esta página não inventa credenciais.</p><p class="note">Esta página não apresenta a Dra. Fernanda como habilitada em direito de imigração dos Estados Unidos. Orientação individual sobre imigração americana deve vir de profissional habilitado.</p></div></div>' +
-      '<div class="card" style="margin-top:14px"><h3>Atendimento a partir de um caso</h3><p>Na experiência do cliente, o botão "Solicitar auxílio profissional" apenas registra o pedido no painel desta demonstração. Nada é enviado a ninguém.</p><div class="btns"><a class="btn" href="#/preencher">Ver a experiência do cliente</a><a class="btn sec" href="https://totogt.github.io/LEGAL/" rel="noopener">Página institucional (rascunho)</a></div></div>';
-  };
-
-  /* ---------- router & events ---------- */
-  var ALL = [["home", "Início"], ["preencher", "Preencher meu formulário"], ["profissional", "Painel profissional"], ["empresas", "AI4 Immigration para Empresas"], ["fernanda", "Dra. Fernanda"]];
-  var MODES = { fernanda: ["fernanda", "preencher", "profissional"], empresas: ["empresas", "preencher", "profissional"] };   // demo entries; default is the full demo
-  var MODE = MODES[window.AI4_MODE] ? window.AI4_MODE : "all";
-  var ROUTES = MODE === "all" ? ALL : MODES[MODE].map(function (k) { return ALL.filter(function (x) { return x[0] === k; })[0]; });
-  var DEFAULT = ROUTES[0][0];
-  function route() { var h = (location.hash || "#/").replace(/^#\/?/, "") || DEFAULT; var ok = ROUTES.some(function (x) { return x[0] === h; }); return ok ? h : DEFAULT; }
-  function paint() {
-    var r = route(); document.documentElement.style.setProperty("--brand", state.brand.color);
-    $("#brandName").textContent = state.brand.name;
-    $("#nav").innerHTML = ROUTES.map(function (x) { return '<a href="#/' + (x[0] === DEFAULT ? "" : x[0]) + '"' + (x[0] === r ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("");
-    $("#app").innerHTML = views[r]();
-    $("#foot").innerHTML = (state.brand.name !== "AI4 Immigration" ? "Marca de demonstração (white-label): " + esc(state.brand.name) + ". " : "") + "Tecnologia: AI4 · © 2026 G6 LLC · Pablo Grossi. Todos os direitos reservados.<br>Demonstração com dados sintéticos. Não é aconselhamento jurídico. Não é o DS-160. Honorários e consultas: somente com a Dra. Fernanda.";
-    bind(r);
-    var q = $("#ans"); if (q) q.focus();
-  }
-  function go(r) { var t = r === DEFAULT ? "" : r; if (location.hash === "#/" + t || (t === "" && (location.hash === "" || location.hash === "#/"))) paint(); else location.hash = "#/" + t; }
-  function submit(raw) {
-    var iv = state.iv, f = iv.field(state.cur) || iv.nextQuestion(); var r = iv.answer(f.id, raw);
-    if (!r[0]) { state.err = r[1]; paint(); return; }
-    state.err = ""; var nx = iv.nextQuestion(); state.cur = nx ? nx.id : "review"; paint();
-  }
-  function demoOneClick() {
-    var T = today(); state.iv = run("B2", script(T, {}), 0); state.requested = false; state.cur = "review"; go("preencher"); paint(); toast("Demonstração carregada com um solicitante fictício.");
-  }
-  function bind(r) {
-    var d = $("#ctaDemo"); if (d) d.onclick = demoOneClick;
-    if (r === "preencher") {
-      var iv = state.iv;
-      document.querySelectorAll("[data-cat]").forEach(function (b) { b.onclick = function () { document.querySelectorAll("[data-cat]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); state.pick = b.getAttribute("data-cat"); upd(); }; });
-      var cb = $("#consent"), sb = $("#startBtn");
-      function upd() { if (sb) sb.disabled = !(cb.checked && state.pick); }
-      if (cb) { cb.onchange = upd; sb.onclick = function () { state.iv = newIv(state.pick); state.cur = state.iv.nextQuestion().id; state.err = ""; state.requested = false; paint(); }; }
-      if (!iv) return;
-      var f = iv.field(state.cur) || iv.nextQuestion();
-      var nb = $("#nextBtn"), inp = $("#ans");
-      if (nb) nb.onclick = function () { submit(inp.value); };
-      if (inp) inp.onkeydown = function (e) { if (e.key === "Enter") submit(inp.value); };
-      document.querySelectorAll("[data-pick]").forEach(function (b) { b.onclick = function () { submit(b.getAttribute("data-pick")); }; });
-      var bk = $("#backBtn"); if (bk) bk.onclick = function () { var vis = iv.fields.filter(function (x) { return iv.visible(x); }); var i = vis.indexOf(f); if (state.cur === "review") i = vis.length; state.err = ""; if (i > 0) { state.cur = vis[i - 1].id; paint(); } };
-      var sk = $("#skipBtn"); if (sk) sk.onclick = function () { iv.skipOptional(f.id); var nx = iv.nextQuestion(); state.cur = nx ? nx.id : "review"; paint(); };
-      var tr = $("#toReview"); if (tr) tr.onclick = function () { state.cur = "review"; state.err = ""; paint(); };
-      document.querySelectorAll("[data-edit]").forEach(function (b) { b.onclick = function () { state.cur = b.getAttribute("data-edit"); state.err = ""; paint(); }; });
-      document.querySelectorAll("[data-resolve]").forEach(function (b) { b.onclick = function () { iv.resolveConflict(b.getAttribute("data-resolve")); paint(); }; });
-      var cm = $("#continueMissing"); if (cm) cm.onclick = function () { var nx = iv.nextQuestion(); if (nx) { state.cur = nx.id; paint(); } };
-      var pb = $("#printBtn"); if (pb) pb.onclick = function () { printEl($("#sheetA")); };
-      var dl = $("#dlBtn"); if (dl) dl.onclick = function () { download("ai4-preparation-worksheet-SYNTHETIC.txt", iv.worksheet()); };
-      var hb = $("#helpBtn"); if (hb) hb.onclick = function () { state.requested = true; paint(); toast("Pedido registrado no painel da demonstração. Nada foi enviado a ninguém."); };
-      var rs = $("#restartBtn"); if (rs) rs.onclick = function () { state.iv = null; state.cur = null; state.pick = null; state.requested = false; paint(); };
-    }
-    if (r === "profissional") {
-      document.querySelectorAll("[data-case]").forEach(function (tr) { var fn = function () { state.sel = +tr.getAttribute("data-case"); paint(); var h = document.querySelector("h2 + p, h2"); window.scrollTo(0, tr.closest("table").getBoundingClientRect().bottom + window.scrollY - 60); }; tr.onclick = fn; tr.onkeydown = function (e) { if (e.key === "Enter") fn(); }; });
-      var pc = $("#printCase"); if (pc) pc.onclick = function () { printEl($("#sheetB")); };
-      var mr = $("#markRev"); if (mr) mr.onclick = function () { var all = getCases(); var c = (state.iv && state.iv.consent ? [{ id: "SESSÃO" }] : []).concat(all)[state.sel]; state.reviewed[c.id] = true; paint(); };
-    }
-    if (r === "empresas") {
-      var n = $("#wlName"), t = $("#wlTag"), c = $("#wlColor");
-      function prev() { $("#wlPrevH").textContent = n.value || "Sua marca"; $("#wlPrevH").style.background = c.value; $("#wlPrevT").textContent = t.value; $("#wlPrevB").style.background = c.value; }
-      [n, t, c].forEach(function (x) { x.oninput = prev; });
-      $("#wlApply").onclick = function () { state.brand = { name: n.value.trim() || "Sua marca", color: c.value, tag: t.value }; state.iv = null; state.cur = null; state.pick = null; state.requested = false; go("preencher"); toast("Marca aplicada na demonstração."); };
-      $("#wlReset").onclick = function () { state.brand = { name: "AI4 Immigration", color: "#0f4c81", tag: "" }; paint(); };
-    }
-  }
-  window.addEventListener("hashchange", paint);
-  window.AI4App = { state: state, run: run, script: script, today: today, buildCases: buildCases };
-  paint();
-})();
-
-</script>
-</body>
-</html>
+</main>
+<footer><div class="wrap"><div data-i="foot"></div><div data-i="foot2"></div></div></footer>
+<script>window.LEGAL_I18N={"pt": {"title": "LEGAL · Quer estudar nos Estados Unidos?", "h": "Quer estudar nos Estados Unidos?", "sub": "Você escolhe o que estudar. Nós queremos ajudar você a entender o caminho.", "small": "Estudantes podem seguir qualquer área de estudo na instituição que escolherem.", "visa": "Muitos estudantes internacionais precisam de um visto de estudante, mas existem exceções oficiais. A fonte oficial é o <a href=\"https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html\" rel=\"noopener\">Departamento de Estado dos EUA</a>.", "cta1": "Conhecer o AI4 Immigration", "cta2": "Estudar com IA", "p1": "Você escolhe", "p1t": "Área de estudo e instituição são decisões suas.", "p2": "Você se prepara", "p2t": "O AI4 Immigration ajuda a organizar as informações.", "p3": "Estude com IA", "p3t": "Participação gratuita na nossa iniciativa.", "p4": "Serviços profissionais, à parte", "p4t": "Consultoria do Pablo e atendimento jurídico da Dra. Fernanda.", "k_ai4": "Ferramenta de preparação", "h_ai4": "AI4 Immigration", "t_ai4": "Faz uma pergunta de cada vez, explica os termos e mostra o que falta ou não bate, para você revisar tudo antes de enviar pelo site oficial. A decisão e o envio são sempre seus.", "free_ai4": "Gratuito. Neste momento, não cobramos nada pelo uso.", "fees": "Taxas de governos e de instituições são separadas e não são cobradas por nós.", "open_ai4": "Abrir o AI4 Immigration", "k_study": "Oportunidade adicional", "h_study": "Estude com Inteligência Artificial", "t_study": "Você escolhe o que quer aprender. A inteligência artificial pode ser sua parceira de estudos, ajudando você a compreender conceitos, explorar ideias, desenvolver projetos e aprender no seu próprio ritmo. Queremos tornar essa oportunidade acessível também a estudantes que não podem pagar por orientação profissional individual.", "free_study": "Participação gratuita na nossa iniciativa. Provedores de IA de terceiros podem ter cobranças próprias.", "more": "Saiba mais", "prof": "Consultoria pessoal do Pablo e atendimento jurídico da Dra. Fernanda são serviços profissionais, contratados e cobrados de forma independente.", "k_fern": "Prática profissional independente", "h_fern": "Fernanda Nogueira Grossi Maia", "role": "Advogada · Belo Horizonte · Minas Gerais · Brasil", "t_fern": "Atendimento jurídico claro e responsável para pessoas e famílias, com explicação de cada etapa.", "sep": "A Dra. Fernanda tem prática profissional própria. Consultas e honorários são tratados diretamente com ela, separadamente do AI4 Immigration e do estudo colaborativo.", "profile": "Ver o perfil profissional"}, "en": {"title": "LEGAL · Want to study in the United States?", "h": "Want to study in the United States?", "sub": "You choose what to study. We want to help you understand the path.", "small": "Students may pursue any field of study at their chosen institution.", "visa": "Many international students need a student visa, but official exceptions exist. The official source is the <a href=\"https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html\" rel=\"noopener\">US Department of State</a>.", "cta1": "Explore AI4 Immigration", "cta2": "Study with AI", "p1": "You choose", "p1t": "Field of study and institution are your decisions.", "p2": "You prepare", "p2t": "AI4 Immigration helps organise your information.", "p3": "Study with AI", "p3t": "Free participation in our initiative.", "p4": "Professional services, kept apart", "p4t": "Pablo's consulting and Dr. Fernanda's legal services.", "k_ai4": "Preparation tool", "h_ai4": "AI4 Immigration", "t_ai4": "It asks one question at a time, explains the terms and shows what is missing or inconsistent, so you can review everything before filing on the official site. The decision and the filing are always yours.", "free_ai4": "Free. At this point we charge nothing for its use.", "fees": "Government and institutional fees are separate and are not charged by us.", "open_ai4": "Open AI4 Immigration", "k_study": "Additional opportunity", "h_study": "Study with Artificial Intelligence", "t_study": "You choose what you want to learn. Artificial intelligence can be your study partner, helping you understand concepts, explore ideas, develop projects and learn at your own pace. We want this opportunity to be accessible also to students who cannot pay for individual professional guidance.", "free_study": "Free participation in our initiative. Third-party AI providers may have their own charges.", "more": "Learn more", "prof": "Pablo's personal consulting and Dr. Fernanda's legal services are professional services, contracted and charged independently.", "k_fern": "Independent professional practice", "h_fern": "Fernanda Nogueira Grossi Maia", "role": "Lawyer · Belo Horizonte · Minas Gerais · Brazil", "t_fern": "Clear, responsible legal help for individuals and families, with each step explained.", "sep": "Dr. Fernanda has her own professional practice. Consultations and fees are handled directly with her, separately from AI4 Immigration and from the collaborative study.", "profile": "View the professional profile"}};</script>
+<script src="assets/legal.js"></script>
+</body></html>
