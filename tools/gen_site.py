@@ -27,7 +27,7 @@ a{color:var(--brand)}
 .lang{display:flex}.lang button{font:600 13px system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 11px;cursor:pointer}
 .lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
 .lang button[aria-pressed=true]{background:var(--brand);color:var(--onb);border-color:var(--brand)}
-.hero{padding:64px 0 44px}
+.hero{padding-block:64px 44px}
 .hero h1{font-size:clamp(34px,6vw,60px);max-width:16ch}
 .hero .sub{font-size:clamp(19px,2.6vw,24px);color:var(--mut);max-width:34ch;margin:18px 0 8px}
 .hero .small{color:var(--mut);max-width:60ch;margin:6px 0 0;font-size:16px}
@@ -35,6 +35,13 @@ a{color:var(--brand)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-block;font:600 16px system-ui;text-decoration:none;padding:12px 20px;border-radius:9px;background:var(--brand);color:var(--onb);border:1px solid var(--brand)}
 .btn.alt{background:transparent;color:var(--brand)}
+.steps{list-style:none;counter-reset:st;margin:22px 0 0;padding:0;display:grid;gap:14px;max-width:760px}
+.steps>li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px 64px;position:relative}
+.steps>li:before{content:counter(st);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--onb);display:grid;place-items:center;font:700 16px system-ui}
+.steps h3{font-size:20px;margin-bottom:4px}.steps p{margin:6px 0}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.grid4>div{margin:0}.grid4 .free{display:block;font:400 15px/1.5 system-ui}.grid4 .free b{font-weight:700}
+.paid{background:var(--goldbg);border:1px solid var(--gold);border-radius:9px;padding:10px 14px;font-size:15px}
 .path{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;padding:6px 0 40px;counter-reset:p}
 .path a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
 .path a:before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--onb);font:700 13px system-ui;margin-bottom:8px}
@@ -121,84 +128,94 @@ def page(title, depth, current, i18n, body, robots="index,follow"):
 VISA_URL = "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
 
 # ------------------------------------------------------------------ landing
+SCHOOL_URL = "https://studyinthestates.dhs.gov/school-search"
 LAND = {
  "pt": {
-  "title":"LEGAL · Quer estudar nos Estados Unidos?",
+  "title":"LEGAL · Quero estudar nos Estados Unidos. Por onde começo?",
   "h":"Quer estudar nos Estados Unidos?",
   "sub":"Você escolhe o que estudar. Nós queremos ajudar você a entender o caminho.",
   "small":"Estudantes podem seguir qualquer área de estudo na instituição que escolherem.",
   "visa":f'Muitos estudantes internacionais precisam de um visto de estudante, mas existem exceções oficiais. A fonte oficial é o <a href="{VISA_URL}" rel="noopener">Departamento de Estado dos EUA</a>.',
-  "cta1":"Conhecer o AI4 Immigration","cta2":"Estudar com IA",
-  "p1":"Você escolhe","p1t":"Área de estudo e instituição são decisões suas.",
-  "p2":"Você se prepara","p2t":"O AI4 Immigration ajuda a organizar as informações.",
-  "p3":"Estude com IA","p3t":"Participação gratuita na nossa iniciativa.",
-  "p4":"Serviços profissionais, à parte","p4t":"Consultoria do Pablo e atendimento jurídico da Dra. Fernanda.",
-  "k_ai4":"Ferramenta de preparação","h_ai4":"AI4 Immigration",
-  "t_ai4":"Faz uma pergunta de cada vez, explica os termos e mostra o que falta ou não bate, para você revisar tudo antes de enviar pelo site oficial. A decisão e o envio são sempre seus.",
-  "free_ai4":"Gratuito. Neste momento, não cobramos nada pelo uso.",
-  "fees":"Taxas de governos e de instituições são separadas e não são cobradas por nós.",
+  "cta1":"Ver o caminho, passo a passo","cta2":"Buscar escolas autorizadas",
+  "h_j":"Quero estudar nos Estados Unidos. Por onde começo?",
+  "s1":"Escolha o que deseja estudar","s1t":"Inglês, matemática, direito, tecnologia, administração, artes ou qualquer outra área de interesse. Você escolhe seu caminho.",
+  "s2":"Encontre uma instituição de ensino","s2t":"Pesquise escolas, universidades e programas autorizados a receber estudantes internacionais.",
+  "school":"Busca oficial de escolas (DHS, Study in the States)",
+  "s3":"Entre em contato com a instituição","s3t":"Converse com o departamento de admissões internacionais. Informe-se sobre requisitos, prazos, mensalidades, bolsas, documentação e comprovação financeira.",
+  "s4":"Solicite sua admissão","s4t":"Após a aceitação, a escola autorizada emite o formulário I-20 para os programas F-1 ou M-1. Em intercâmbios J-1, o patrocinador do programa emite o DS-2019.",
+  "s5":"Prepare seu pedido de visto","s5t":"Verifique as taxas aplicáveis, organize seus documentos, preencha o DS-160 e siga as orientações do consulado americano. A ordem e os detalhes podem variar conforme o consulado.",
+  "s6":"Conheça o AI4 Immigration","s6t":"Nossa ferramenta de preparação está disponível gratuitamente neste momento. A demonstração usa somente dados fictícios: não digite dados reais.",
   "open_ai4":"Abrir o AI4 Immigration",
-  "k_study":"Oportunidade adicional","h_study":"Estude com Inteligência Artificial",
-  "t_study":"Você escolhe o que quer aprender. A inteligência artificial pode ser sua parceira de estudos, ajudando você a compreender conceitos, explorar ideias, desenvolver projetos e aprender no seu próprio ritmo. Queremos tornar essa oportunidade acessível também a estudantes que não podem pagar por orientação profissional individual.",
-  "free_study":"Participação gratuita na nossa iniciativa. Provedores de IA de terceiros podem ter cobranças próprias.",
-  "more":"Saiba mais","prof":"Consultoria pessoal do Pablo e atendimento jurídico da Dra. Fernanda são serviços profissionais, contratados e cobrados de forma independente.",
+  "s7":"Aprenda com inteligência artificial","s7t":"Explore maneiras de usar modelos de linguagem como parceiros de estudo, qualquer que seja a sua área de formação.",
+  "more":"Saiba mais",
+  "fees":"Taxas de governos e de instituições são separadas e não são cobradas por nós.",
+  "k_free":"Gratuito e pago, separados","h_free":"O que é gratuito e o que é serviço profissional",
+  "f1":"AI4 Immigration","f1t":"Gratuito neste momento. Não cobramos nada pelo uso.",
+  "f2":"Estudo com IA","f2t":"Participação gratuita na nossa iniciativa. Provedores de IA de terceiros podem ter cobranças próprias.",
+  "f3":"Materiais publicados do Pablo","f3t":"Gratuitos para ler online.",
+  "f4":"Serviços profissionais","f4t":"Consultoria pessoal do Pablo e atendimento jurídico da Dra. Fernanda são contratados e cobrados de forma independente.",
   "k_fern":"Prática profissional independente","h_fern":"Fernanda Nogueira Grossi Maia",
   "role":"Advogada · Belo Horizonte · Minas Gerais · Brasil",
   "t_fern":"Atendimento jurídico claro e responsável para pessoas e famílias, com explicação de cada etapa.",
-  "sep":"A Dra. Fernanda tem prática profissional própria. Consultas e honorários são tratados diretamente com ela, separadamente do AI4 Immigration e do estudo colaborativo.",
+  "sep":"A Dra. Fernanda tem prática profissional própria. Consultas e honorários são tratados diretamente com ela, separadamente do AI4 Immigration e do estudo com IA.",
   "profile":"Ver o perfil profissional"},
  "en": {
-  "title":"LEGAL · Want to study in the United States?",
+  "title":"LEGAL · I want to study in the United States. Where do I start?",
   "h":"Want to study in the United States?",
   "sub":"You choose what to study. We want to help you understand the path.",
   "small":"Students may pursue any field of study at their chosen institution.",
   "visa":f'Many international students need a student visa, but official exceptions exist. The official source is the <a href="{VISA_URL}" rel="noopener">US Department of State</a>.',
-  "cta1":"Explore AI4 Immigration","cta2":"Study with AI",
-  "p1":"You choose","p1t":"Field of study and institution are your decisions.",
-  "p2":"You prepare","p2t":"AI4 Immigration helps organise your information.",
-  "p3":"Study with AI","p3t":"Free participation in our initiative.",
-  "p4":"Professional services, kept apart","p4t":"Pablo's consulting and Dr. Fernanda's legal services.",
-  "k_ai4":"Preparation tool","h_ai4":"AI4 Immigration",
-  "t_ai4":"It asks one question at a time, explains the terms and shows what is missing or inconsistent, so you can review everything before filing on the official site. The decision and the filing are always yours.",
-  "free_ai4":"Free. At this point we charge nothing for its use.",
-  "fees":"Government and institutional fees are separate and are not charged by us.",
+  "cta1":"See the path, step by step","cta2":"Search authorised schools",
+  "h_j":"I want to study in the United States. Where do I start?",
+  "s1":"Choose what you want to study","s1t":"English, mathematics, law, technology, business, the arts or any other field of interest. You choose your path.",
+  "s2":"Find an educational institution","s2t":"Search for schools, universities and programmes authorised to enrol international students.",
+  "school":"Official school search (DHS, Study in the States)",
+  "s3":"Contact the institution","s3t":"Talk to the international admissions office. Ask about requirements, deadlines, tuition, scholarships, documents and proof of funds.",
+  "s4":"Apply for admission","s4t":"After acceptance, the authorised school issues Form I-20 for F-1 or M-1 programmes. In J-1 exchanges, the programme sponsor issues the DS-2019.",
+  "s5":"Prepare your visa application","s5t":"Check the applicable fees, organise your documents, complete the DS-160 and follow the US consulate's instructions. Order and details can vary by consulate.",
+  "s6":"Meet AI4 Immigration","s6t":"Our preparation tool is free at this point. The demonstration uses fictitious data only: do not type real data.",
   "open_ai4":"Open AI4 Immigration",
-  "k_study":"Additional opportunity","h_study":"Study with Artificial Intelligence",
-  "t_study":"You choose what you want to learn. Artificial intelligence can be your study partner, helping you understand concepts, explore ideas, develop projects and learn at your own pace. We want this opportunity to be accessible also to students who cannot pay for individual professional guidance.",
-  "free_study":"Free participation in our initiative. Third-party AI providers may have their own charges.",
-  "more":"Learn more","prof":"Pablo's personal consulting and Dr. Fernanda's legal services are professional services, contracted and charged independently.",
+  "s7":"Learn with artificial intelligence","s7t":"Explore ways to use language models as study partners, whatever your field of study.",
+  "more":"Learn more",
+  "fees":"Government and institutional fees are separate and are not charged by us.",
+  "k_free":"Free and paid, kept apart","h_free":"What is free and what is professional service",
+  "f1":"AI4 Immigration","f1t":"Free at this point. We charge nothing for its use.",
+  "f2":"Study with AI","f2t":"Free participation in our initiative. Third-party AI providers may have their own charges.",
+  "f3":"Pablo's published materials","f3t":"Free to read online.",
+  "f4":"Professional services","f4t":"Pablo's personal consulting and Dr. Fernanda's legal services are independently contracted and charged.",
   "k_fern":"Independent professional practice","h_fern":"Fernanda Nogueira Grossi Maia",
   "role":"Lawyer · Belo Horizonte · Minas Gerais · Brazil",
   "t_fern":"Clear, responsible legal help for individuals and families, with each step explained.",
-  "sep":"Dr. Fernanda has her own professional practice. Consultations and fees are handled directly with her, separately from AI4 Immigration and from the collaborative study.",
+  "sep":"Dr. Fernanda has her own professional practice. Consultations and fees are handled directly with her, separately from AI4 Immigration and from the AI study.",
   "profile":"View the professional profile"}}
 
-LAND_BODY = '''<div class="wrap hero">
+LAND_BODY = f'''<div class="wrap hero">
   <h1 data-i="h"></h1>
   <p class="sub" data-i="sub"></p>
   <p class="small" data-i="small"></p>
-  <div class="btns"><a class="btn" href="ai4/" data-i="cta1"></a><a class="btn alt" href="estudar/" data-i="cta2"></a></div>
+  <div class="btns"><a class="btn" href="#caminho" data-i="cta1"></a><a class="btn alt" href="{SCHOOL_URL}" rel="noopener" data-i="cta2"></a></div>
   <p class="visa" data-h="visa"></p>
 </div>
-<div class="wrap"><div class="path">
-  <a href="#ai4"><b data-i="p1"></b><span data-i="p1t"></span></a>
-  <a href="#ai4"><b data-i="p2"></b><span data-i="p2t"></span></a>
-  <a href="#estudar"><b data-i="p3"></b><span data-i="p3t"></span></a>
-  <a href="#fernanda"><b data-i="p4"></b><span data-i="p4t"></span></a>
-</div></div>
-<section class="blk" id="ai4"><div class="wrap">
-  <div class="kick" data-i="k_ai4"></div><h2 data-i="h_ai4"></h2>
-  <p data-i="t_ai4"></p>
-  <div class="free" data-i="free_ai4"></div>
-  <p class="note" data-i="fees"></p>
-  <div class="btns"><a class="btn" href="ai4/" data-i="open_ai4"></a></div>
+<section class="blk" id="caminho"><div class="wrap">
+  <h2 data-i="h_j"></h2>
+  <ol class="steps">
+    <li><h3 data-i="s1"></h3><p data-i="s1t"></p></li>
+    <li><h3 data-i="s2"></h3><p data-i="s2t"></p><p><a class="btn" href="{SCHOOL_URL}" rel="noopener" data-i="school"></a></p></li>
+    <li><h3 data-i="s3"></h3><p data-i="s3t"></p></li>
+    <li><h3 data-i="s4"></h3><p data-i="s4t"></p></li>
+    <li><h3 data-i="s5"></h3><p data-i="s5t"></p><p class="note" data-i="fees"></p></li>
+    <li id="ai4"><h3 data-i="s6"></h3><p data-i="s6t"></p><p><a class="btn alt" href="ai4/" data-i="open_ai4"></a></p></li>
+    <li id="estudar"><h3 data-i="s7"></h3><p data-i="s7t"></p><p><a class="btn alt" href="estudar/" data-i="more"></a></p></li>
+  </ol>
 </div></section>
-<section class="blk" id="estudar"><div class="wrap">
-  <div class="kick" data-i="k_study"></div><h2 data-i="h_study"></h2>
-  <p data-i="t_study"></p>
-  <div class="free" data-i="free_study"></div>
-  <p class="note" data-i="prof"></p>
-  <div class="btns"><a class="btn alt" href="estudar/" data-i="more"></a></div>
+<section class="blk"><div class="wrap">
+  <div class="kick" data-i="k_free"></div><h2 data-i="h_free"></h2>
+  <div class="grid4">
+    <div class="free"><b data-i="f1"></b><br><span data-i="f1t"></span></div>
+    <div class="free"><b data-i="f2"></b><br><span data-i="f2t"></span></div>
+    <div class="free"><b data-i="f3"></b><br><span data-i="f3t"></span></div>
+    <div class="paid"><b data-i="f4"></b><br><span data-i="f4t"></span></div>
+  </div>
 </div></section>
 <section class="blk" id="fernanda"><div class="wrap">
   <div class="kick" data-i="k_fern"></div>
@@ -212,7 +229,7 @@ LAND_BODY = '''<div class="wrap hero">
 </div></section>
 <script>
 /* A photograph appears here automatically when assets/fernanda.jpg is added to the site. */
-(function(){var im=new Image();im.alt="";im.onload=function(){var a=document.getElementById("av");a.textContent="";a.appendChild(im)};im.src="assets/fernanda.jpg"})();
+(function(){{var im=new Image();im.alt="";im.onload=function(){{var a=document.getElementById("av");a.textContent="";a.appendChild(im)}};im.src="assets/fernanda.jpg"}})();
 </script>'''
 (OUT/"index.html").write_text(page(LAND["pt"]["title"], 0, "home", LAND, LAND_BODY), encoding="utf-8")
 
