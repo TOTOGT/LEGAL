@@ -192,7 +192,7 @@ var T={
   h_contact:"Contato",contact_sub:"Para falar diretamente com a advogada.",none:"Contatos serão adicionados em breve.",
   fine:"Este site é informativo e não constitui aconselhamento jurídico nem cria relação advogado-cliente. Honorários e condições são tratados diretamente com a advogada.",
   privacy:"Esta demonstração não coleta nem transmite dados de clientes. O assistente funciona apenas no seu navegador.",
-  tech:"Tecnologia: AI4 · © 2026 G6 LLC · Pablo Grossi. Todos os direitos reservados.",wa:"WhatsApp",em:"E-mail",phn:"Telefone",ig:"Instagram",li:"LinkedIn",pp:"Política de privacidade"},
+  tech:"Tecnologia: AI4 · © 2026 G6 LLC · Pablo Grossi. Todos os direitos reservados.",wa:"WhatsApp",wach:"Falar pelo WhatsApp",tgch:"Falar pelo Telegram",em:"E-mail",ig:"Instagram",li:"LinkedIn",pp:"Política de privacidade"},
  en:{nav:[["#apresentacao","About"],["#informacoes","Legal information"],["#atendimento","Service"],["#imigracao","AI4 Immigration"],["#assistente","Assistant"],["#contato","Contact"]],
   draft:"Professional page of Dr. Fernanda, shown in LEGAL with her approval. The collaborative study with AI in LEGAL is educational and free; it is not legal service and creates no lawyer-client relationship.",
   eyebrow:"Lawyer · Belo Horizonte · Minas Gerais · Brazil",
@@ -223,7 +223,7 @@ var T={
   h_contact:"Contact",contact_sub:"To speak directly with the lawyer.",none:"Contact details will be added soon.",
   fine:"This site is informational and is not legal advice nor does it create a lawyer-client relationship. Fees and terms are handled directly with the lawyer.",
   privacy:"This demonstration does not collect or transmit client data. The assistant runs only in your browser.",
-  tech:"Technology: AI4 · © 2026 G6 LLC · Pablo Grossi. All rights reserved.",wa:"WhatsApp",em:"Email",phn:"Phone",ig:"Instagram",li:"LinkedIn",pp:"Privacy policy"}
+  tech:"Technology: AI4 · © 2026 G6 LLC · Pablo Grossi. All rights reserved.",wa:"WhatsApp",wach:"Chat on WhatsApp",tgch:"Chat on Telegram",em:"Email",ig:"Instagram",li:"LinkedIn",pp:"Privacy policy"}
 };
 var lang="pt",visitor=[],hist=[];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -261,9 +261,10 @@ function render(){
   document.querySelectorAll("#quick button").forEach(function(b){b.onclick=function(){var q=T[lang].q[b.dataset.i];say(q,true);reply(q)}});
   var log=document.getElementById("log");if(!hist.length){say(t.hello)}
   var b=[];
-  if(CONFIG.whatsapp)b.push('<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+encodeURIComponent(CONFIG.whatsapp)+'">'+t.wa+'</a>');
+  var pd=CONFIG.phone?String(CONFIG.phone).replace(/\D/g,""):"",wd=String(CONFIG.whatsapp||pd).replace(/\D/g,"");
+  if(wd)b.push('<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+encodeURIComponent(wd)+'">'+t.wach+'</a>');
+  if(pd)b.push('<a class="btn" target="_blank" rel="noopener" href="https://t.me/+'+encodeURIComponent(pd)+'">'+t.tgch+'</a>');
   if(CONFIG.email)b.push('<a class="btn alt" href="mailto:'+esc(CONFIG.email)+'">'+t.em+': '+esc(CONFIG.email)+'</a>');
-  if(CONFIG.phone)b.push('<a class="btn alt" href="tel:'+esc(CONFIG.phone.replace(/[^+\d]/g,""))+'">'+t.phn+': '+esc(CONFIG.phone)+'</a>');
   if(CONFIG.instagram)b.push('<a class="btn alt" target="_blank" rel="noopener" href="'+esc(CONFIG.instagram)+'">'+t.ig+'</a>');
   if(CONFIG.linkedin)b.push('<a class="btn alt" target="_blank" rel="noopener" href="'+esc(CONFIG.linkedin)+'">'+t.li+'</a>');
   if(CONFIG.address)b.push('<p class="sub">'+esc(CONFIG.address)+'</p>');

@@ -17,6 +17,8 @@ ok(html.includes("Os honorários advocatícios e as condições de atendimento s
 ok(/RX\.fee\.test\(u\)\)return say\(t\.r_fee\)/.test(html),"fee check precedes every other reply");
 ok(!/stripe|checkout|mercadopago|pagseguro|\bpix\b|paypal|commission|comiss[aã]o/i.test(html),"no payment/commission code");
 ok(/<meta name="robots" content="index,follow">/.test(html)&&!/noindex/.test(html.replace(/<!--[\s\S]*?-->/g,"")),"approved public page is indexable (approved 2026-12-19); private tools keep noindex in the private repository");
+ok(/Falar pelo WhatsApp/.test(html)&&/Falar pelo Telegram/.test(html),"contact buttons: WhatsApp and Telegram");
+ok(!/t\.phn|href="tel:/.test(html),"phone number is not displayed as text and has no tel: link");
 const m=html.match(/function isBR\(u\)\{[^\n]*\}/)[0];const isBR=eval("("+m.replace("function isBR","function")+")");
 ok(isBR("Quero imigrar para o Brasil"),"BR yes");ok(!isBR("Quero imigrar para os Estados Unidos"),"US not BR");ok(!isBR("Preciso de visto para os EUA"),"US visa not BR");
 // config must not contain litigation data, client names, case numbers or an unverified OAB number
