@@ -16,7 +16,7 @@ const html=fs.readFileSync("index.html","utf8");
 ok(html.includes("Os honorários advocatícios e as condições de atendimento são tratados diretamente com a Dra. Fernanda Nogueira Grossi Maia."),"fee sentence");
 ok(/RX\.fee\.test\(u\)\)return say\(t\.r_fee\)/.test(html),"fee check precedes every other reply");
 ok(!/stripe|checkout|mercadopago|pagseguro|\bpix\b|paypal|commission|comiss[aã]o/i.test(html),"no payment/commission code");
-ok(/noindex/.test(html),"private draft is noindex");
+ok(/<meta name="robots" content="index,follow">/.test(html)&&!/noindex/.test(html.replace(/<!--[\s\S]*?-->/g,"")),"approved public page is indexable (approved 2026-12-19); private tools keep noindex in the private repository");
 const m=html.match(/function isBR\(u\)\{[^\n]*\}/)[0];const isBR=eval("("+m.replace("function isBR","function")+")");
 ok(isBR("Quero imigrar para o Brasil"),"BR yes");ok(!isBR("Quero imigrar para os Estados Unidos"),"US not BR");ok(!isBR("Preciso de visto para os EUA"),"US visa not BR");
 // config must not contain litigation data, client names, case numbers or an unverified OAB number
