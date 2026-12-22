@@ -72,7 +72,6 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;font:13px/1.6 system
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
-<div class="draft" id="draftbar"></div>
 <div class="wrap"><div class="top">
   <nav id="nav" aria-label="menu"></nav>
   <div class="lang" role="group" aria-label="Idioma / Language"><button id="pt" aria-pressed="true">PT</button><button id="en" aria-pressed="false">EN</button></div>
@@ -247,7 +246,6 @@ function summary(){var t=T[lang],ar=document.getElementById("areaSel").value;ret
 function render(){
   var t=T[lang];document.documentElement.lang=lang==="pt"?"pt-BR":"en";
   document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.dataset.t]||""});
-  document.getElementById("draftbar").textContent=t.draft;
   document.getElementById("eyebrow").textContent=t.eyebrow;document.getElementById("lead").textContent=t.lead;
   document.getElementById("nav").innerHTML=t.nav.map(function(n){return '<a href="'+n[0]+'">'+esc(n[1])+'</a>'}).join("");
   var bio=CONFIG.bio[lang];var be=document.getElementById("bio");be.textContent=(CONFIG.cred&&CONFIG.cred[lang]?CONFIG.cred[lang]+" · ":"")+(bio||t.bio_empty);
