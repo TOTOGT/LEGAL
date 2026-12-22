@@ -96,6 +96,21 @@ footer{max-width:1100px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);fo
   <a class="back" href="../" style="font:600 13px system-ui;color:var(--brand);text-decoration:none;margin-right:6px">&larr; LEGAL</a><a class="logo" href="#/" id="logo"><i></i><span id="brandName">AI4 Immigration</span></a>
   <nav class="main" id="nav" aria-label="Principal"></nav>
 </div></header>
+<section id="us-visas" aria-labelledby="us-title" style="max-width:1100px;margin:22px auto 0;padding:0 16px">
+ <div class="card">
+  <div class="note" lang="en">AI4 + ME + LEGAL</div>
+  <h2 id="us-title" style="margin:6px 0 14px">Estados Unidos — Imigração e Vistos</h2>
+  <h3>DS-160 — Solicitação de Visto Americano de Não Imigrante</h3>
+  <p>Formulário oficial do Departamento de Estado dos Estados Unidos para solicitação de visto de não imigrante, incluindo turismo, negócios e estudos.</p>
+  <p class="note">Fonte: <span lang="en">U.S. Department of State</span> · CEAC</p>
+  <div class="btns"><a class="btn" style="text-align:center" href="https://ceac.state.gov/genniv/" target="_blank" rel="noopener noreferrer">Acessar formulário oficial DS-160</a></div>
+  <p class="note">O formulário abre em outra aba. Use apenas dados fictícios na demonstração abaixo.</p>
+  <details><summary style="cursor:pointer;color:var(--brand);font-weight:700">Outros serviços oficiais</summary>
+   <p><a href="https://www.fmjfee.com/i901fee/index.html" target="_blank" rel="noopener noreferrer">Pagar a taxa SEVIS I-901, se aplicável</a> · U.S. Department of Homeland Security</p>
+   <p><a href="https://ceac.state.gov/CEACStatTracker/Status.aspx?App=NIV" target="_blank" rel="noopener noreferrer">Consultar o andamento do visto de não imigrante</a> · U.S. Department of State</p>
+  </details>
+ </div>
+</section>
 <main id="app" tabindex="-1"></main>
 <footer id="foot"></footer>
 <script>
@@ -436,6 +451,7 @@ window.AI4DATA = {"schema": {"form": "DS-160 (PREPARATION WORKSHEET SCHEMA, NOT 
     var r = route(); document.documentElement.style.setProperty("--brand", state.brand.color);
     $("#brandName").textContent = state.brand.name;
     $("#nav").innerHTML = ROUTES.map(function (x) { return '<a href="#/' + (x[0] === DEFAULT ? "" : x[0]) + '"' + (x[0] === r ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("");
+    $("#us-visas").hidden = r !== "home";
     $("#app").innerHTML = views[r]();
     $("#foot").innerHTML = (state.brand.name !== "AI4 Immigration" ? "Marca de demonstração (white-label): " + esc(state.brand.name) + ". " : "") + "Tecnologia: AI4 · © 2026 G6 LLC · Pablo Grossi. Todos os direitos reservados.<br>Demonstração com dados sintéticos. Não é aconselhamento jurídico. Não é o DS-160. Honorários e consultas: somente com a Dra. Fernanda.";
     bind(r);
